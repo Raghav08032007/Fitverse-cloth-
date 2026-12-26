@@ -1,0 +1,92 @@
+{
+  "note": "Size charts brands publish on their own websites, copied exactly as printed (Phase 17). 'rows' is what the page shows in the unit given; 'printedOtherUnit' is the same table in the page's other unit, kept only to check the copy (eval_phase17.py). Only charts that could be read in full are here. Left out on purpose: M&S women's tops sizes 28 and 30 (the page's cm and inch columns disagree there), M&S men's formal shirts (15 collar sizes printed under 8 size labels, so the mapping can't be read).",
+  "copiedOn": "2026-12-21",
+  "charts": [
+    {
+      "brand": "Rangriti", "website": "https://www.rangriti.com",
+      "title": "Women's kurtas", "category": "kurti", "audience": "women", "measure": "body", "unit": "cm",
+      "source": "https://www.rangriti.com/on/demandware.store/Sites-Rangriti-Site/en_IN/Product-SizeGuide?pid=GRTL22178SS25WHT",
+      "fitNote": "Body fit measurements reflect body dimensions only and are not actual garment measurements. Garment measurements are typically 2–4 inches larger to allow for ease.",
+      "rows": [
+        {"label": "S (32)", "Best For Body Bust": "81-84", "Best For Body Waist": "71-74", "Best For Body Hips": "91-94", "Front Length": "119"},
+        {"label": "M (34)", "Best For Body Bust": "86-89", "Best For Body Waist": "76-79", "Best For Body Hips": "97-99", "Front Length": "122"},
+        {"label": "L (36)", "Best For Body Bust": "91-94", "Best For Body Waist": "81-84", "Best For Body Hips": "102-104", "Front Length": "124"},
+        {"label": "XL (38)", "Best For Body Bust": "97-99", "Best For Body Waist": "86-89", "Best For Body Hips": "107-109", "Front Length": "124"},
+        {"label": "XXXL (42)", "Best For Body Bust": "107-109", "Best For Body Waist": "102-104", "Best For Body Hips": "119-122", "Front Length": "124"},
+        {"label": "5XL (46)", "Best For Body Bust": "117-119", "Best For Body Waist": "112-114", "Best For Body Hips": "130-132", "Front Length": "127"}
+      ],
+      "printedOtherUnit": {"unit": "in", "rows": [
+        {"label": "S (32)", "Best For Body Bust": "32-33", "Best For Body Waist": "28-29", "Best For Body Hips": "36-37"},
+        {"label": "M (34)", "Best For Body Bust": "34-35", "Best For Body Waist": "30-31", "Best For Body Hips": "38-39"},
+        {"label": "L (36)", "Best For Body Bust": "36-37", "Best For Body Waist": "32-33", "Best For Body Hips": "40-41"},
+        {"label": "XL (38)", "Best For Body Bust": "38-39", "Best For Body Waist": "34-35", "Best For Body Hips": "42-43"},
+        {"label": "XXXL (42)", "Best For Body Bust": "42-43", "Best For Body Waist": "40-41", "Best For Body Hips": "47-48"},
+        {"label": "5XL (46)", "Best For Body Bust": "46-47", "Best For Body Waist": "44-45", "Best For Body Hips": "51-52"}
+      ]}
+    },
+    {
+      "brand": "Marks & Spencer India", "website": "https://www.marksandspencer.in",
+      "title": "Women's tops", "category": "shirt", "audience": "women", "measure": "body", "unit": "cm",
+      "source": "https://www.marksandspencer.in/sizeguides/?cid=sizeguidewomens-tops",
+      "fitNote": "Our 'Standard' womenswear range has been designed for a woman whose height is 168cm (5ft 6\") and who has an inside leg of 79cm. The fit of a garment may vary depending on the cut, style and fabric.",
+      "rows": [
+        {"label": "6", "Bust (cm)": "78", "Waist (cm)": "61"},
+        {"label": "8", "Bust (cm)": "82", "Waist (cm)": "65"},
+        {"label": "10", "Bust (cm)": "87", "Waist (cm)": "70"},
+        {"label": "12", "Bust (cm)": "92", "Waist (cm)": "75"},
+        {"label": "14", "Bust (cm)": "97", "Waist (cm)": "80.5"},
+        {"label": "16", "Bust (cm)": "102.5", "Waist (cm)": "86"},
+        {"label": "18", "Bust (cm)": "108", "Waist (cm)": "92"},
+        {"label": "20", "Bust (cm)": "114", "Waist (cm)": "98"},
+        {"label": "22", "Bust (cm)": "120", "Waist (cm)": "104"},
+        {"label": "24", "Bust (cm)": "126", "Waist (cm)": "110"},
+        {"label": "26", "Bust (cm)": "132", "Waist (cm)": "116"}
+      ],
+      "printedOtherUnit": {"unit": "in", "rows": [
+        {"label": "6", "Bust (in)": "30¾", "Waist (in)": "24"},
+        {"label": "8", "Bust (in)": "32¼", "Waist (in)": "25½"},
+        {"label": "10", "Bust (in)": "34¼", "Waist (in)": "27½"},
+        {"label": "12", "Bust (in)": "36¼", "Waist (in)": "29½"},
+        {"label": "14", "Bust (in)": "38", "Waist (in)": "31¾"},
+        {"label": "16", "Bust (in)": "40¼", "Waist (in)": "34"},
+        {"label": "18", "Bust (in)": "42½", "Waist (in)": "36¼"},
+        {"label": "20", "Bust (in)": "45", "Waist (in)": "38½"},
+        {"label": "22", "Bust (in)": "47¼", "Waist (in)": "41"},
+        {"label": "24", "Bust (in)": "49½", "Waist (in)": "43¼"},
+        {"label": "26", "Bust (in)": "52", "Waist (in)": "45½"}
+      ]}
+    },
+    {
+      "brand": "Marks & Spencer India", "website": "https://www.marksandspencer.in",
+      "title": "Women's dresses", "category": "dress", "audience": "women", "measure": "body", "unit": "cm",
+      "source": "https://www.marksandspencer.in/sizeguides/?cid=sizeguidewomens-dresses",
+      "fitNote": "Our 'Standard' womenswear range has been designed for a woman whose height is 168cm (5ft 6\") and who has an inside leg of 79cm. The fit of a garment may vary depending on the cut, style and fabric.",
+      "rows": [
+        {"label": "6", "Bust (cm)": "78", "Waist (cm)": "61", "Hips (cm)": "86"},
+        {"label": "8", "Bust (cm)": "82", "Waist (cm)": "65", "Hips (cm)": "90"},
+        {"label": "10", "Bust (cm)": "87", "Waist (cm)": "70", "Hips (cm)": "95"},
+        {"label": "12", "Bust (cm)": "92", "Waist (cm)": "75", "Hips (cm)": "100"},
+        {"label": "14", "Bust (cm)": "97", "Waist (cm)": "80.5", "Hips (cm)": "105"},
+        {"label": "16", "Bust (cm)": "102.5", "Waist (cm)": "86", "Hips (cm)": "110"},
+        {"label": "18", "Bust (cm)": "108", "Waist (cm)": "92", "Hips (cm)": "115"},
+        {"label": "20", "Bust (cm)": "114", "Waist (cm)": "98", "Hips (cm)": "121"},
+        {"label": "22", "Bust (cm)": "120", "Waist (cm)": "104", "Hips (cm)": "127"},
+        {"label": "24", "Bust (cm)": "126", "Waist (cm)": "110", "Hips (cm)": "133"},
+        {"label": "26", "Bust (cm)": "132", "Waist (cm)": "116", "Hips (cm)": "139"}
+      ],
+      "printedOtherUnit": {"unit": "in", "rows": [
+        {"label": "6", "Bust (in)": "30¾", "Waist (in)": "24", "Hips (in)": "33¾"},
+        {"label": "8", "Bust (in)": "32¼", "Waist (in)": "25½", "Hips (in)": "35½"},
+        {"label": "10", "Bust (in)": "34¼", "Waist (in)": "27½", "Hips (in)": "37½"},
+        {"label": "12", "Bust (in)": "36¼", "Waist (in)": "29½", "Hips (in)": "39½"},
+        {"label": "14", "Bust (in)": "38", "Waist (in)": "31¾", "Hips (in)": "41½"},
+        {"label": "16", "Bust (in)": "40¼", "Waist (in)": "34", "Hips (in)": "43¼"},
+        {"label": "18", "Bust (in)": "42½", "Waist (in)": "36¼", "Hips (in)": "45¼"},
+        {"label": "20", "Bust (in)": "45", "Waist (in)": "38½", "Hips (in)": "47½"},
+        {"label": "22", "Bust (in)": "47¼", "Waist (in)": "41", "Hips (in)": "50"},
+        {"label": "24", "Bust (in)": "49½", "Waist (in)": "43¼", "Hips (in)": "52½"},
+        {"label": "26", "Bust (in)": "52", "Waist (in)": "45½", "Hips (in)": "54¾"}
+      ]}
+    }
+  ]
+}

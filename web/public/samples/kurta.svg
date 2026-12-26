@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" width="800" height="940">
+  <!-- Marigold kurta: knee length (shoulder to hem ≈ 2 × body width), cotton grain, rounded-body
+       shading, folds and stitching, all kept inside the outline (clipPath). -->
+  <defs>
+    <clipPath id="k"><path d="M150 20 Q200 58 250 20 L318 44 L392 150 L352 178 L306 120 L305 440 Q200 452 95 440 L94 120 L48 178 L8 150 L82 44 Z"/></clipPath>
+    <pattern id="buta" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect width="36" height="36" fill="#E8A230"/>
+      <path d="M18 8c5 4 5 11 0 14c-5-3-5-10 0-14z" fill="#B8451F" opacity=".75"/>
+      <circle cx="0" cy="0" r="2.4" fill="#FBEFD4"/><circle cx="36" cy="36" r="2.4" fill="#FBEFD4"/>
+    </pattern>
+    <linearGradient id="round" x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".2" stop-color="#000" stop-opacity=".05"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".1"/><stop offset=".62" stop-color="#fff" stop-opacity=".02"/>
+      <stop offset=".82" stop-color="#000" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".32"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="weave" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.5 1.5" numOctaves="2" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 0 0 0 -0.55"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#k)">
+    <rect width="400" height="470" fill="url(#buta)"/>
+    <rect width="400" height="470" filter="url(#weave)" opacity=".2"/>
+    <rect x="94" width="212" height="470" fill="url(#round)"/>
+    <g filter="url(#soft)" fill="none" stroke-linecap="round">
+      <path d="M100 126 Q136 160 164 220" stroke="#000" stroke-opacity=".26" stroke-width="9"/>
+      <path d="M300 126 Q264 162 238 226" stroke="#000" stroke-opacity=".26" stroke-width="9"/>
+      <path d="M150 50 Q200 78 250 50" stroke="#000" stroke-opacity=".25" stroke-width="8"/>
+      <path d="M90 46 Q94 84 96 122" stroke="#000" stroke-opacity=".28" stroke-width="7"/>
+      <path d="M310 46 Q306 84 304 122" stroke="#000" stroke-opacity=".28" stroke-width="7"/>
+      <path d="M38 132 L74 106" stroke="#000" stroke-opacity=".2" stroke-width="7"/>
+      <path d="M362 132 L326 106" stroke="#000" stroke-opacity=".2" stroke-width="7"/>
+      <path d="M148 290 Q144 366 138 438" stroke="#000" stroke-opacity=".24" stroke-width="10"/>
+      <path d="M252 290 Q256 366 262 438" stroke="#000" stroke-opacity=".24" stroke-width="10"/>
+      <path d="M168 300 Q166 372 164 440" stroke="#fff" stroke-opacity=".1" stroke-width="8"/>
+      <path d="M232 300 Q234 372 236 440" stroke="#fff" stroke-opacity=".1" stroke-width="8"/>
+    </g>
+    <path d="M200 50 V190" stroke="#7A2A12" stroke-width="5"/>
+    <g fill="#FBEFD4"><circle cx="200" cy="80" r="4"/><circle cx="200" cy="112" r="4"/><circle cx="200" cy="144" r="4"/></g>
+    <path d="M95 414 Q200 426 305 414 L305 440 Q200 452 95 440 Z" fill="#7A2A12"/>
+    <path d="M352 178 L392 150 L382 136 L342 166 Z M48 178 L8 150 L18 136 L58 166 Z" fill="#7A2A12"/>
+    <g fill="none" stroke="#5A1C0A" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="3 2.4">
+      <path d="M95 410 Q200 422 305 410"/>
+      <path d="M90 46 Q94 84 96 122"/><path d="M310 46 Q306 84 304 122"/>
+    </g>
+  </g>
+  <path d="M150 20 Q200 58 250 20 L240 34 Q200 66 160 34 Z" fill="#7A2A12"/>
+</svg>

@@ -1,0 +1,491 @@
+{
+  "samples": 45,
+  "outcomeRight": "45/45",
+  "pictureFound": {
+    "recall": "32/32",
+    "iconsPickedInstead": 0,
+    "precision": "32/32"
+  },
+  "landedInTrialRoom": "32/32",
+  "nameRight": "32/32",
+  "byRule": {
+    "open": {
+      "means": "serves everyone",
+      "lens": "8/8",
+      "serverAlone": "8/8"
+    },
+    "refuses-servers": {
+      "means": "refuses anything that is not a person’s browser (like H&M)",
+      "lens": "8/8",
+      "serverAlone": "0/8"
+    },
+    "own-pages-only": {
+      "means": "serves pictures only to its own pages (Referer check)",
+      "lens": "8/8",
+      "serverAlone": "0/8"
+    },
+    "cookie": {
+      "means": "serves pictures only with a cookie its product page sets",
+      "lens": "8/8",
+      "serverAlone": "0/8"
+    },
+    "broken": {
+      "means": "the picture is missing (404)",
+      "lens": "0/0",
+      "serverAlone": "0/0"
+    }
+  },
+  "serverAloneWouldWork": "8/32",
+  "rows": [
+    {
+      "rule": "open",
+      "layout": "og-absolute",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "open og-absolute kurta",
+      "serverAlone": 200
+    },
+    {
+      "rule": "open",
+      "layout": "og-relative",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "open og-relative kurta",
+      "serverAlone": 200
+    },
+    {
+      "rule": "open",
+      "layout": "og-secure",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "open og-secure kurta",
+      "serverAlone": 200
+    },
+    {
+      "rule": "open",
+      "layout": "twitter-only",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "open twitter-only page",
+      "serverAlone": 200
+    },
+    {
+      "rule": "open",
+      "layout": "og-as-name",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "open og-as-name page",
+      "serverAlone": 200
+    },
+    {
+      "rule": "open",
+      "layout": "no-tags-big-picture",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "open no-tags-big-picture page",
+      "serverAlone": 200
+    },
+    {
+      "rule": "open",
+      "layout": "no-tags-lazy-srcset",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "open no-tags-lazy-srcset page",
+      "serverAlone": 200
+    },
+    {
+      "rule": "open",
+      "layout": "no-picture",
+      "outcome": "link",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 200
+    },
+    {
+      "rule": "open",
+      "layout": "right-click picture",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "From localhost",
+      "serverAlone": 200
+    },
+    {
+      "rule": "refuses-servers",
+      "layout": "og-absolute",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "refuses-servers og-absolute kurta",
+      "serverAlone": 403
+    },
+    {
+      "rule": "refuses-servers",
+      "layout": "og-relative",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "refuses-servers og-relative kurta",
+      "serverAlone": 403
+    },
+    {
+      "rule": "refuses-servers",
+      "layout": "og-secure",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "refuses-servers og-secure kurta",
+      "serverAlone": 403
+    },
+    {
+      "rule": "refuses-servers",
+      "layout": "twitter-only",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "refuses-servers twitter-only page",
+      "serverAlone": 403
+    },
+    {
+      "rule": "refuses-servers",
+      "layout": "og-as-name",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "refuses-servers og-as-name page",
+      "serverAlone": 403
+    },
+    {
+      "rule": "refuses-servers",
+      "layout": "no-tags-big-picture",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "refuses-servers no-tags-big-picture page",
+      "serverAlone": 403
+    },
+    {
+      "rule": "refuses-servers",
+      "layout": "no-tags-lazy-srcset",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "refuses-servers no-tags-lazy-srcset page",
+      "serverAlone": 403
+    },
+    {
+      "rule": "refuses-servers",
+      "layout": "no-picture",
+      "outcome": "link",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 403
+    },
+    {
+      "rule": "refuses-servers",
+      "layout": "right-click picture",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "From localhost",
+      "serverAlone": 403
+    },
+    {
+      "rule": "own-pages-only",
+      "layout": "og-absolute",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "own-pages-only og-absolute kurta",
+      "serverAlone": 403
+    },
+    {
+      "rule": "own-pages-only",
+      "layout": "og-relative",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "own-pages-only og-relative kurta",
+      "serverAlone": 403
+    },
+    {
+      "rule": "own-pages-only",
+      "layout": "og-secure",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "own-pages-only og-secure kurta",
+      "serverAlone": 403
+    },
+    {
+      "rule": "own-pages-only",
+      "layout": "twitter-only",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "own-pages-only twitter-only page",
+      "serverAlone": 403
+    },
+    {
+      "rule": "own-pages-only",
+      "layout": "og-as-name",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "own-pages-only og-as-name page",
+      "serverAlone": 403
+    },
+    {
+      "rule": "own-pages-only",
+      "layout": "no-tags-big-picture",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "own-pages-only no-tags-big-picture page",
+      "serverAlone": 403
+    },
+    {
+      "rule": "own-pages-only",
+      "layout": "no-tags-lazy-srcset",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "own-pages-only no-tags-lazy-srcset page",
+      "serverAlone": 403
+    },
+    {
+      "rule": "own-pages-only",
+      "layout": "no-picture",
+      "outcome": "link",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 403
+    },
+    {
+      "rule": "own-pages-only",
+      "layout": "right-click picture",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "From localhost",
+      "serverAlone": 403
+    },
+    {
+      "rule": "cookie",
+      "layout": "og-absolute",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "cookie og-absolute kurta",
+      "serverAlone": 403
+    },
+    {
+      "rule": "cookie",
+      "layout": "og-relative",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "cookie og-relative kurta",
+      "serverAlone": 403
+    },
+    {
+      "rule": "cookie",
+      "layout": "og-secure",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "cookie og-secure kurta",
+      "serverAlone": 403
+    },
+    {
+      "rule": "cookie",
+      "layout": "twitter-only",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "cookie twitter-only page",
+      "serverAlone": 403
+    },
+    {
+      "rule": "cookie",
+      "layout": "og-as-name",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "cookie og-as-name page",
+      "serverAlone": 403
+    },
+    {
+      "rule": "cookie",
+      "layout": "no-tags-big-picture",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "cookie no-tags-big-picture page",
+      "serverAlone": 403
+    },
+    {
+      "rule": "cookie",
+      "layout": "no-tags-lazy-srcset",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "cookie no-tags-lazy-srcset page",
+      "serverAlone": 403
+    },
+    {
+      "rule": "cookie",
+      "layout": "no-picture",
+      "outcome": "link",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 403
+    },
+    {
+      "rule": "cookie",
+      "layout": "right-click picture",
+      "outcome": "sent",
+      "pickedProduct": true,
+      "pickedIcon": false,
+      "inTrialRoom": true,
+      "name": "From localhost",
+      "serverAlone": 403
+    },
+    {
+      "rule": "broken",
+      "layout": "og-absolute",
+      "outcome": "address",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 404
+    },
+    {
+      "rule": "broken",
+      "layout": "og-relative",
+      "outcome": "address",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 404
+    },
+    {
+      "rule": "broken",
+      "layout": "og-secure",
+      "outcome": "address",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 404
+    },
+    {
+      "rule": "broken",
+      "layout": "twitter-only",
+      "outcome": "address",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 404
+    },
+    {
+      "rule": "broken",
+      "layout": "og-as-name",
+      "outcome": "address",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 404
+    },
+    {
+      "rule": "broken",
+      "layout": "no-tags-big-picture",
+      "outcome": "link",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 404
+    },
+    {
+      "rule": "broken",
+      "layout": "no-tags-lazy-srcset",
+      "outcome": "link",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 404
+    },
+    {
+      "rule": "broken",
+      "layout": "no-picture",
+      "outcome": "link",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 404
+    },
+    {
+      "rule": "broken",
+      "layout": "right-click picture",
+      "outcome": "address",
+      "pickedProduct": false,
+      "pickedIcon": false,
+      "inTrialRoom": false,
+      "name": "",
+      "serverAlone": 404
+    }
+  ]
+}

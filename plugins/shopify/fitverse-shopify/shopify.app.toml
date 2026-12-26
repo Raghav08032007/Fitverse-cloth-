@@ -1,0 +1,34 @@
+# FitVerse for Shopify. Fill client_id after `shopify app config link` (needs your Shopify Partner account).
+client_id = ""
+name = "FitVerse – Find my size"
+# Opening the app from Shopify admin lands on Brand Hub → Results, where the Shopify connection card is.
+application_url = "https://fitverse.in/brand?tab=results"
+embedded = false
+
+[access_scopes]
+# Phase 20: read orders, refunds and returns (with their reasons) so size learning and
+# "returns avoided" fill in by themselves. FitVerse never stores customer details.
+scopes = "read_orders,read_returns"
+
+[auth]
+redirect_urls = ["https://fitverse.in/api/v1/shopify/callback"]
+
+[webhooks]
+api_version = "2026-10"
+
+  # Every one of these makes FitVerse re-read that whole order, so the order they arrive in doesn't matter.
+  [[webhooks.subscriptions]]
+  topics = [
+    "orders/create", "orders/updated", "orders/cancelled", "refunds/create",
+    "returns/approve", "returns/close", "returns/cancel", "returns/decline",
+    "app/uninstalled",
+  ]
+  uri = "https://fitverse.in/api/v1/shopify/webhooks"
+
+  # Shopify's privacy webhooks, required for every app.
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "https://fitverse.in/api/v1/shopify/webhooks"
+
+[build]
+automatically_update_urls_on_dev = false

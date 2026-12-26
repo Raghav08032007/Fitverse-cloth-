@@ -1,0 +1,205 @@
+{
+  "learning_main_q0.5": {
+    "small": {
+      "brands": 24,
+      "sized_items_per_month": 50,
+      "months": 6,
+      "true_chart_left_alone": "16/16",
+      "true_chart_ever_changed": "0/16",
+      "misstated_chart_found": "5/8",
+      "misstated_by_2cm_or_more_found": "5/6",
+      "right_direction_when_changed": 1.0,
+      "average_error_cm_misstated": {
+        "before": 2.5,
+        "after": 1.12
+      },
+      "range_holds_true_value": 0.792,
+      "changes_per_brand": 0.33,
+      "fresh_month_all_brands": {
+        "right_size_before": 0.7981,
+        "right_size_after": 0.8447,
+        "fit_returns_before": 0.0427,
+        "fit_returns_after": 0.0339
+      },
+      "fresh_month_misstated_brands": {
+        "right_size_before": 0.6637,
+        "right_size_after": 0.8034,
+        "fit_returns_before": 0.0716,
+        "fit_returns_after": 0.045
+      }
+    },
+    "medium": {
+      "brands": 24,
+      "sized_items_per_month": 150,
+      "months": 6,
+      "true_chart_left_alone": "16/16",
+      "true_chart_ever_changed": "0/16",
+      "misstated_chart_found": "7/8",
+      "misstated_by_2cm_or_more_found": "6/6",
+      "right_direction_when_changed": 1.0,
+      "average_error_cm_misstated": {
+        "before": 2.5,
+        "after": 0.62
+      },
+      "range_holds_true_value": 0.833,
+      "changes_per_brand": 0.62,
+      "fresh_month_all_brands": {
+        "right_size_before": 0.8013,
+        "right_size_after": 0.8558,
+        "fit_returns_before": 0.0439,
+        "fit_returns_after": 0.0343
+      },
+      "fresh_month_misstated_brands": {
+        "right_size_before": 0.6728,
+        "right_size_after": 0.8366,
+        "fit_returns_before": 0.0703,
+        "fit_returns_after": 0.0416
+      }
+    },
+    "large": {
+      "brands": 24,
+      "sized_items_per_month": 500,
+      "months": 6,
+      "true_chart_left_alone": "16/16",
+      "true_chart_ever_changed": "0/16",
+      "misstated_chart_found": "6/8",
+      "misstated_by_2cm_or_more_found": "6/6",
+      "right_direction_when_changed": 1.0,
+      "average_error_cm_misstated": {
+        "before": 2.5,
+        "after": 0.62
+      },
+      "range_holds_true_value": 0.625,
+      "changes_per_brand": 0.71,
+      "fresh_month_all_brands": {
+        "right_size_before": 0.797,
+        "right_size_after": 0.8534,
+        "fit_returns_before": 0.0471,
+        "fit_returns_after": 0.033
+      },
+      "fresh_month_misstated_brands": {
+        "right_size_before": 0.6775,
+        "right_size_after": 0.8469,
+        "fit_returns_before": 0.0825,
+        "fit_returns_after": 0.0403
+      }
+    }
+  },
+  "learning_robustness": {
+    "shoppers_return_30pct_of_misfits": {
+      "brands": 24,
+      "sized_items_per_month": 150,
+      "months": 6,
+      "true_chart_left_alone": "16/16",
+      "true_chart_ever_changed": "0/16",
+      "misstated_chart_found": "5/8",
+      "misstated_by_2cm_or_more_found": "5/6",
+      "right_direction_when_changed": 1.0,
+      "average_error_cm_misstated": {
+        "before": 2.5,
+        "after": 1.38
+      },
+      "range_holds_true_value": 0.708,
+      "changes_per_brand": 0.33,
+      "fresh_month_all_brands": {
+        "right_size_before": 0.806,
+        "right_size_after": 0.8466,
+        "fit_returns_before": 0.0266,
+        "fit_returns_after": 0.0228
+      },
+      "fresh_month_misstated_brands": {
+        "right_size_before": 0.6837,
+        "right_size_after": 0.8053,
+        "fit_returns_before": 0.0441,
+        "fit_returns_after": 0.0328
+      }
+    },
+    "shoppers_return_80pct_of_misfits": {
+      "brands": 24,
+      "sized_items_per_month": 150,
+      "months": 6,
+      "true_chart_left_alone": "16/16",
+      "true_chart_ever_changed": "0/16",
+      "misstated_chart_found": "8/8",
+      "misstated_by_2cm_or_more_found": "6/6",
+      "right_direction_when_changed": 1.0,
+      "average_error_cm_misstated": {
+        "before": 2.5,
+        "after": 0.31
+      },
+      "range_holds_true_value": 0.875,
+      "changes_per_brand": 0.75,
+      "fresh_month_all_brands": {
+        "right_size_before": 0.7991,
+        "right_size_after": 0.8626,
+        "fit_returns_before": 0.0698,
+        "fit_returns_after": 0.0471
+      },
+      "fresh_month_misstated_brands": {
+        "right_size_before": 0.6569,
+        "right_size_after": 0.8475,
+        "fit_returns_before": 0.1184,
+        "fit_returns_after": 0.0503
+      }
+    }
+  },
+  "return_reasons": {
+    "phrases": 48,
+    "accuracy": 1.0,
+    "by_class": {
+      "small": {
+        "n": 12,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "large": {
+        "n": 12,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "short": {
+        "n": 5,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "long": {
+        "n": 4,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "other": {
+        "n": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "wrong": [],
+    "note": "'doesn't fit' / 'fit issue' say nothing about direction, so they count as not-a-direction (other), as intended."
+  },
+  "size_translator": {
+    "brands": 10,
+    "test_shoppers": 2500,
+    "learning_shoppers": 2500,
+    "wrong_size_worn_rate": 0.15,
+    "methods": {
+      "naive_same_label": {
+        "exact": 0.288,
+        "within_one": 0.6708
+      },
+      "chart_only": {
+        "exact": 0.6656,
+        "within_one": 0.974
+      },
+      "with_shoppers": {
+        "exact": 0.7232,
+        "within_one": 0.982
+      },
+      "body_scan": {
+        "exact": 0.8152,
+        "within_one": 1.0
+      }
+    },
+    "note": "The known size is itself wrong 15% of the time (people wear sizes off by one), so no method can be exact for everyone. Body Scan is shown for comparison: it measures, so it doesn't inherit that error."
+  },
+  "seconds": 39.9
+}

@@ -1,0 +1,10 @@
+.venv
+__pycache__
+*.pyc
+media
+models
+eval_data
+tests
+eval_*.py
+*_test.txt
+.pytest_cache

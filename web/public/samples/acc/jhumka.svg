@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 330" width="160" height="330">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6516"/><stop offset=".35" stop-color="#f6dc8c"/><stop offset=".6" stop-color="#d8ab3f"/><stop offset="1" stop-color="#7a5812"/></linearGradient>
+    <radialGradient id="pearl" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#efe6d6"/><stop offset="1" stop-color="#c9bba3"/></radialGradient>
+    <radialGradient id="ruby" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".5" stop-color="#c0142c"/><stop offset="1" stop-color="#5e0614"/></radialGradient>
+  </defs>
+  <path d="M80 4 C96 4 98 22 84 30" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="80" cy="52" r="24" fill="url(#g)"/>
+  <circle cx="80" cy="52" r="12" fill="url(#ruby)"/>
+  <g fill="url(#g)"><circle cx="80" cy="24" r="6"/><circle cx="56" cy="40" r="6"/><circle cx="104" cy="40" r="6"/><circle cx="56" cy="64" r="6"/><circle cx="104" cy="64" r="6"/><circle cx="80" cy="80" r="6"/></g>
+  <rect x="76" y="80" width="8" height="26" fill="url(#g)"/>
+  <path d="M80 104 C38 104 18 160 14 214 L146 214 C142 160 122 104 80 104 Z" fill="url(#g)" stroke="#6b4c0e" stroke-width="2"/>
+  <path d="M40 150 C60 140 100 140 120 150 M28 182 C55 170 105 170 132 182" fill="none" stroke="#6b4c0e" stroke-width="2.5"/>
+  <g fill="url(#ruby)"><circle cx="50" cy="196" r="5"/><circle cx="80" cy="198" r="5"/><circle cx="110" cy="196" r="5"/></g>
+  <g fill="url(#pearl)"><circle cx="20" cy="232" r="9"/><circle cx="44" cy="236" r="9"/><circle cx="68" cy="238" r="9"/><circle cx="92" cy="238" r="9"/><circle cx="116" cy="236" r="9"/><circle cx="140" cy="232" r="9"/>
+    <circle cx="32" cy="262" r="8"/><circle cx="80" cy="266" r="8"/><circle cx="128" cy="262" r="8"/><circle cx="80" cy="300" r="11"/></g>
+  <g stroke="url(#g)" stroke-width="2"><line x1="32" y1="241" x2="32" y2="254"/><line x1="80" y1="247" x2="80" y2="258"/><line x1="128" y1="241" x2="128" y2="254"/><line x1="80" y1="274" x2="80" y2="289"/></g>
+</svg>

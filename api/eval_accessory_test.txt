@@ -1,0 +1,18 @@
+test: 292/323 = 90.4%
+  per type: {'Sunglasses': '40/40', 'Earrings': '40/40', 'Necklace and Chains': '38/40', 'Pendant': '34/40', 'Watches': '40/40', 'Ring': '35/40', 'Bangle': '22/30', 'Bracelet': '18/27', 'Jewellery Set': '25/26'}
+  confusions: [(('Bangle', 'ring'), 8), (('Bracelet', 'ring'), 7), (('Ring', 'nosepin'), 5), (('Pendant', 'earrings'), 4), (('Necklace and Chains', 'set'), 2), (('Pendant', 'nosepin'), 1), (('Pendant', 'set'), 1), (('Bracelet', 'necklace'), 1)]
+  confidence >= 0.5: precision 91.1% on 97%
+  confidence >= 0.8: precision 95.1% on 81%
+saved anchors-test-glasses-sunglasses.png 10 parts
+saved anchors-test-earrings-earrings.png 20 parts
+saved anchors-test-necklace-necklace.png 10 parts
+saved anchors-test-pendant-pendant.png 10 parts
+saved anchors-test-watch-watches.png 10 parts
+saved anchors-test-ring-ring.png 10 parts
+saved anchors-test-bangle-bangle.png 10 parts
+saved anchors-test-bangle-bracelet.png 10 parts
+saved anchors-test-set-jewellery.png 26 parts
+earring pairs found: 10/10
+set: necklace + 2 earrings: 8/10
+glasses front view (symmetry ≥ 0.8): 5/10
+necklace ends far apart: 10/10

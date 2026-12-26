@@ -1,0 +1,137 @@
+{
+  "web": {
+    "dictionaries": 23,
+    "englishStrings": 637,
+    "parseErrors": [],
+    "byLanguage": {
+      "te": {
+        "keyMismatches": [],
+        "placeholderMismatches": [],
+        "tagMismatches": [],
+        "wrongScript": [],
+        "otherScriptLetters": [],
+        "sameAsEnglish": [],
+        "translated": 1.0,
+        "lengthVsEnglish": 1.08
+      },
+      "kn": {
+        "keyMismatches": [],
+        "placeholderMismatches": [],
+        "tagMismatches": [],
+        "wrongScript": [],
+        "otherScriptLetters": [],
+        "sameAsEnglish": [],
+        "translated": 1.0,
+        "lengthVsEnglish": 1.09
+      },
+      "ml": {
+        "keyMismatches": [],
+        "placeholderMismatches": [],
+        "tagMismatches": [],
+        "wrongScript": [],
+        "otherScriptLetters": [],
+        "sameAsEnglish": [],
+        "translated": 1.0,
+        "lengthVsEnglish": 1.21
+      }
+    },
+    "ok": true
+  },
+  "server": {
+    "catalogEntries": 87,
+    "shopperMessagesFound": 44,
+    "byLanguage": {
+      "te": {
+        "catalogTranslated": 87,
+        "catalogProblems": [],
+        "extraEntries": [],
+        "shopperMessagesTranslated": 44,
+        "shopperMessagesMissing": [],
+        "resetEmailOk": true
+      },
+      "kn": {
+        "catalogTranslated": 87,
+        "catalogProblems": [],
+        "extraEntries": [],
+        "shopperMessagesTranslated": 44,
+        "shopperMessagesMissing": [],
+        "resetEmailOk": true
+      },
+      "ml": {
+        "catalogTranslated": 87,
+        "catalogProblems": [],
+        "extraEntries": [],
+        "shopperMessagesTranslated": 44,
+        "shopperMessagesMissing": [],
+        "resetEmailOk": true
+      }
+    },
+    "ok": true
+  },
+  "sentences": {
+    "fitSentencesChecked": 396,
+    "fitSentenceProblems": [],
+    "scanNotesChecked": 174,
+    "scanNoteProblems": [],
+    "missingMeasurementNames": {
+      "te": [],
+      "kn": [],
+      "ml": []
+    },
+    "examples": {
+      "te": {
+        "summary": "ఛాతీ దగ్గర బిగుతు, చేతి పొడవు ఎక్కువ.",
+        "tailor": "దర్జీ సరిచేయగలరు: నడుమును 2 సెం.మీ. తగ్గించవచ్చు, కాలి పొడవును 1.5 సెం.మీ. పెంచవచ్చు (కుట్టులో అదనపు బట్ట ఉంటే).",
+        "note": "కొన్నవారి ప్రకారం ఇది సుమారు 2 సెం.మీ. చిన్నగా, పొడవులో సుమారు 1.5 సెం.మీ. ఎక్కువగా ఉంటుంది; దాన్ని లెక్కలోకి తీసుకున్నాము."
+      },
+      "kn": {
+        "summary": "ಎದೆಯಲ್ಲಿ ಬಿಗಿ, ತೋಳಿನ ಉದ್ದ ಹೆಚ್ಚು.",
+        "tailor": "ದರ್ಜಿ ಸರಿಪಡಿಸಬಹುದು: ಸೊಂಟವನ್ನು 2 ಸೆಂ.ಮೀ. ಕಡಿಮೆ ಮಾಡಬಹುದು, ಕಾಲಿನ ಉದ್ದವನ್ನು 1.5 ಸೆಂ.ಮೀ. ಹೆಚ್ಚಿಸಬಹುದು (ಹೊಲಿಗೆಯಲ್ಲಿ ಹೆಚ್ಚುವರಿ ಬಟ್ಟೆ ಇದ್ದರೆ).",
+        "note": "ಖರೀದಿಸಿದವರ ಪ್ರಕಾರ ಇದು ಸುಮಾರು 2 ಸೆಂ.ಮೀ. ಚಿಕ್ಕದಾಗಿಯೂ ಉದ್ದದಲ್ಲಿ ಸುಮಾರು 1.5 ಸೆಂ.ಮೀ. ಹೆಚ್ಚಾಗಿಯೂ ಇದೆ; ಅದನ್ನು ಲೆಕ್ಕಕ್ಕೆ ತೆಗೆದುಕೊಂಡಿದ್ದೇವೆ."
+      },
+      "ml": {
+        "summary": "നെഞ്ചിൽ ഇറുക്കം, കൈയുടെ നീളം കൂടുതൽ.",
+        "tailor": "തയ്യൽക്കാരന് ശരിയാക്കാം: അരക്കെട്ട് 2 സെ.മീ. കുറയ്ക്കാം, കാലിന്റെ നീളം 1.5 സെ.മീ. കൂട്ടാം (തുന്നലിൽ അധിക തുണി ഉണ്ടെങ്കിൽ).",
+        "note": "വാങ്ങിയവർ പറയുന്നതനുസരിച്ച് ഇത് ഏകദേശം 2 സെ.മീ. ചെറുതായും നീളത്തിൽ ഏകദേശം 1.5 സെ.മീ. കൂടുതലായും വരുന്നു; അത് കണക്കിലെടുത്തിട്ടുണ്ട്."
+      }
+    },
+    "ok": true
+  },
+  "returnReasons": {
+    "teluguKannadaMalayalam": {
+      "n": 46,
+      "accuracy": 1.0,
+      "precisionOfFitCalls": 1.0,
+      "recallOfFitReasons": 1.0,
+      "wrong": []
+    },
+    "englishLetters": {
+      "n": 23,
+      "accuracy": 1.0,
+      "precisionOfFitCalls": 1.0,
+      "recallOfFitReasons": 1.0,
+      "wrong": []
+    },
+    "phase15TamilHindi": {
+      "n": 42,
+      "accuracy": 1.0,
+      "precisionOfFitCalls": 1.0,
+      "recallOfFitReasons": 1.0,
+      "wrong": []
+    },
+    "phase14EnglishHinglish": {
+      "n": 20,
+      "accuracy": 1.0,
+      "precisionOfFitCalls": 1.0,
+      "recallOfFitReasons": 1.0,
+      "wrong": []
+    },
+    "noRegression": true
+  },
+  "widgetBadge": {
+    "te": true,
+    "kn": true,
+    "ml": true
+  },
+  "ok": true
+}

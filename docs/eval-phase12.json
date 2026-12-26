@@ -1,0 +1,66 @@
+{
+  "codes": {
+    "generated": 200000,
+    "duplicates": 0,
+    "expected_duplicates": 0.023,
+    "alphabet_size": 31,
+    "code_space": 852891037441,
+    "bits": 39.6,
+    "codes_with_confusable_chars": 0,
+    "char_uniformity_chi2": 41.2,
+    "chi2_df": 30,
+    "guess_success_per_try_with_10k_brands": "1 in 85,289,103"
+  },
+  "bot_trap": {
+    "humans": 300,
+    "bots": 100,
+    "bots_caught": 100,
+    "humans_wrongly_dropped": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "bots_see_same_answer": true
+  },
+  "demo_checks": {
+    "valid_cases": 15,
+    "accepted": 15,
+    "invalid_cases": 14,
+    "refused": 14,
+    "accuracy": 1.0
+  },
+  "demo_limits": {
+    "per_address_5_an_hour": true,
+    "per_email_3_a_day": true,
+    "blank_emails_from_10_visitors_never_429": true,
+    "real_visitor_after_them": true
+  },
+  "rewards": {
+    "scenarios": 18,
+    "correct": 18,
+    "by_state": {
+      "trial": "free_time",
+      "free": "free_time",
+      "comp": "free_time",
+      "cancelling": "free_time",
+      "active": "refund",
+      "past_due": "refund"
+    },
+    "wrong": [],
+    "one_reward_after_two_payments": true,
+    "thank_you_emails": 18,
+    "self_referral_refused": true,
+    "no_reward_without_payment": true,
+    "wrong_code_normal_trial_days": 14,
+    "cap_3_with_5_paying": 3
+  },
+  "checklist": {
+    "brands": 60,
+    "steps_checked": 360,
+    "brands_exactly_right": 60,
+    "precision": 1.0,
+    "recall": 1.0,
+    "accuracy": 1.0,
+    "wrong_by_step": {},
+    "ticked": 176,
+    "seconds": 29.2
+  }
+}

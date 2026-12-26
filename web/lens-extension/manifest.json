@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "FitVerse Lens",
+  "version": "1.1.0",
+  "description": "Right-click a product photo on any store and try it on in your FitVerse Trial Room.",
+  "permissions": ["activeTab", "contextMenus", "scripting", "storage"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://fitverse.in/*", "https://www.fitverse.in/*", "http://127.0.0.1:5180/*", "http://localhost:5180/*", "http://127.0.0.1:5181/*"],
+      "js": ["fitverse.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "options_page": "options.html",
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "action": { "default_title": "FitVerse Lens", "default_popup": "options.html" }
+}

@@ -1,0 +1,31 @@
+# Secret scan settings (gitleaks, Phase 27). Run:  C:\fitverse-tools\gitleaks.exe dir . --config .gitleaks.toml --redact
+# CI runs the same scan on every push (.github/workflows/ci.yml).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Installed packages, build output, test media and local secrets that never leave this machine"
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)\.venv/''',
+  '''(^|/)dist/''',
+  '''(^|/)dev-dist/''',
+  '''(^|/)api/media/''',
+  '''(^|/)scratch[^/]*/''',
+  '''(^|/)test-results/''',
+  '''(^|/)playwright-report/''',
+  '''(^|/)__pycache__/''',
+  '''\.env$''',
+]
+
+# Reviewed 2026-12-23: placeholders and made-up test keys, nothing real. Exact strings only, so a real key still fails.
+regexTarget = "match"
+regexes = [
+  '''sk_test_notarealkey''',
+  '''sk_test_revokedkey''',
+  '''pk_live_Ab-9_x-Z''',
+  '''sk_live_YOUR_KEY''',
+  '''^[A-Z_]+=$''',                       # an empty setting in .env.example
+  '''SECRET=\s*\n[A-Z_]+''',            # an empty secret, the scan read on into the next setting's name
+  '''Depth-Anything-V2''',                # a model name in docs/open-source-stack.md
+]

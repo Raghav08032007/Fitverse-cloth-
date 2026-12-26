@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo store · FitVerse widget test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f3ee; color: #1b1713 }
+    main { max-width: 760px; margin: 40px auto; padding: 24px; background: #fff; border-radius: 20px }
+    button { font: inherit; font-weight: 700; padding: 12px 18px; border-radius: 12px; border: 2px solid #1b1713; background: #fff; cursor: pointer }
+    label { display: block; margin: 18px 0 6px; font-weight: 700 }
+    input { font: inherit; padding: 10px; width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid #bbb }
+    #log { margin-top: 18px; font-family: monospace; white-space: pre-wrap }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Demo store</h1>
+    <p>A stand-in shop page for testing the FitVerse widget. Paste a <b>test</b> publishable key and a product SKU from your Brand Hub.</p>
+    <label for="key">Publishable key</label><input id="key" placeholder="pk_test_…" />
+    <label for="sku">Product SKUs (comma-separated)</label><input id="sku" placeholder="KUR-001, KUR-002" />
+    <label for="fitid">Fit ID connection (optional)</label><input id="fitid" placeholder="fvc_…" />
+    <p><button id="load">Load the widget</button></p>
+    <div id="slot"></div>
+    <div id="log"></div>
+  </main>
+  <script>
+    const q = new URLSearchParams(location.search)
+    if (q.get('key')) document.getElementById('key').value = q.get('key')
+    if (q.get('sku')) document.getElementById('sku').value = q.get('sku')
+    if (q.get('fitid')) document.getElementById('fitid').value = q.get('fitid')
+    // a real shop is on another domain: ?fv=http://127.0.0.1:5180 loads the widget from there
+    const fv = q.get('fv') || ''
+    document.addEventListener('fitverse:sizes', (e) => { document.getElementById('log').textContent = 'fitverse:sizes → ' + JSON.stringify(e.detail) })
+    document.addEventListener('fitverse:size', (e) => { document.getElementById('log').textContent = 'fitverse:size → ' + JSON.stringify(e.detail) })
+    function load() {
+      const key = document.getElementById('key').value.trim(), fitid = document.getElementById('fitid').value.trim()
+      const buttons = document.getElementById('sku').value.split(',').map((x) => x.trim()).filter(Boolean).map((sku) => {
+        const b = document.createElement('button'); b.textContent = 'Find my size: ' + sku; b.setAttribute('data-fitverse-product', sku); return b })
+      document.getElementById('slot').replaceChildren(...buttons)
+      const s = document.createElement('script'); s.src = fv + '/widget.js'; s.setAttribute('data-key', key)
+      if (fitid) s.setAttribute('data-fitid', fitid)
+      document.body.appendChild(s)
+    }
+    document.getElementById('load').onclick = load
+    if (q.get('autoload')) load()
+  </script>
+</body>
+</html>

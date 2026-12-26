@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8c"/><stop offset=".5" stop-color="#c99b33"/><stop offset="1" stop-color="#7a5812"/></linearGradient>
+    <radialGradient id="em" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#9ff0c0"/><stop offset=".5" stop-color="#138a4a"/><stop offset="1" stop-color="#04391c"/></radialGradient>
+    <radialGradient id="ru" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".5" stop-color="#c0142c"/><stop offset="1" stop-color="#5e0614"/></radialGradient>
+    <radialGradient id="kd" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e9eef5"/><stop offset="1" stop-color="#9aa6b5"/></radialGradient>
+  </defs>
+  <path d="M14 10 C40 170 170 300 300 312 C430 300 560 170 586 10" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M14 10 C40 170 170 300 300 312 C430 300 560 170 586 10" fill="none" stroke="#7a5812" stroke-width="9" stroke-dasharray="2 7" stroke-linecap="round" opacity=".6"/>
+  <g fill="url(#kd)" stroke="url(#g)" stroke-width="3">
+    <circle cx="92" cy="172" r="10"/><circle cx="140" cy="226" r="10"/><circle cx="196" cy="270" r="10"/><circle cx="250" cy="300" r="10"/>
+    <circle cx="508" cy="172" r="10"/><circle cx="460" cy="226" r="10"/><circle cx="404" cy="270" r="10"/><circle cx="350" cy="300" r="10"/>
+  </g>
+  <path d="M300 300 L352 336 L300 432 L248 336 Z" fill="url(#g)" stroke="#6b4c0e" stroke-width="3"/>
+  <path d="M300 318 L334 340 L300 404 L266 340 Z" fill="url(#em)" stroke="url(#g)" stroke-width="3"/>
+  <circle cx="300" cy="316" r="13" fill="url(#ru)" stroke="url(#g)" stroke-width="3"/>
+  <g fill="url(#kd)"><circle cx="252" cy="340" r="6"/><circle cx="348" cy="340" r="6"/><circle cx="300" cy="420" r="6"/></g>
+</svg>

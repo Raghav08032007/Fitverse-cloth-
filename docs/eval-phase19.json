@@ -1,0 +1,98 @@
+{
+  "phase": 19,
+  "what": "Server sentences reviewers can improve",
+  "lines": {
+    "serverLines": 142,
+    "byGroup": {
+      "msg": 93,
+      "fit": 17,
+      "zone": 12,
+      "name": 12,
+      "scan": 6,
+      "email": 2
+    },
+    "translations": 840,
+    "idsAgreeWebAndServer": 142,
+    "idsAgreePct": 100.0,
+    "differentLinesSharingAnId": 0
+  },
+  "unchangedUntilApproved": {
+    "sentencesCompared": 2730,
+    "identical": 2730,
+    "identicalPct": 100.0
+  },
+  "check": {
+    "realTranslations": 840,
+    "falseAlarms": 0,
+    "falseAlarmExamples": [],
+    "broken": 2196,
+    "caughtByWebPct": 100.0,
+    "caughtByServerPct": 100.0,
+    "byKind": {
+      "a {blank} added": {
+        "tried": 840,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a <b> mark added": {
+        "tried": 834,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a {blank} left out": {
+        "tried": 126,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a {blank} translated": {
+        "tried": 126,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a {blank} doubled": {
+        "tried": 126,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a {blank} misspelt": {
+        "tried": 126,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a <b> mark left out": {
+        "tried": 6,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a <b> mark changed": {
+        "tried": 6,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "<b> marks turned round": {
+        "tried": 6,
+        "web": 100.0,
+        "server": 100.0
+      }
+    },
+    "webAndServerDisagree": 0
+  },
+  "reach": {
+    "lineLanguages": 840,
+    "reachedShoppers": 840,
+    "reachedPct": 100.0,
+    "missed": []
+  },
+  "marks": {
+    "sentences": 1956,
+    "markedPieces": 3912,
+    "nameTheRightLine": 3912,
+    "rightPct": 100.0,
+    "wrong": [],
+    "textWithoutMarksIdentical": 1956,
+    "identicalPct": 100.0,
+    "sentencesWithNoMark": {},
+    "emailsMarked": 0
+  },
+  "seconds": 2.6
+}

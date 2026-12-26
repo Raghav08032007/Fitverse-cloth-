@@ -1,0 +1,482 @@
+{
+  "phase": 17,
+  "what": "Brands' published size charts, copied by hand, sizing shoppers",
+  "chartsCopied": [
+    {
+      "brand": "Rangriti",
+      "title": "Women's kurtas",
+      "source": "https://www.rangriti.com/on/demandware.store/Sites-Rangriti-Site/en_IN/Product-SizeGuide?pid=GRTL22178SS25WHT",
+      "copiedOn": "2026-12-21"
+    },
+    {
+      "brand": "Marks & Spencer India",
+      "title": "Women's tops",
+      "source": "https://www.marksandspencer.in/sizeguides/?cid=sizeguidewomens-tops",
+      "copiedOn": "2026-12-21"
+    },
+    {
+      "brand": "Marks & Spencer India",
+      "title": "Women's dresses",
+      "source": "https://www.marksandspencer.in/sizeguides/?cid=sizeguidewomens-dresses",
+      "copiedOn": "2026-12-21"
+    }
+  ],
+  "copying": {
+    "charts": [
+      {
+        "chart": "Rangriti · Women's kurtas",
+        "sizes": 6,
+        "numbersCompared": 18,
+        "meanDifferenceCm": 0.1,
+        "largestDifferenceCm": 0.2,
+        "within0_5cm": 100.0
+      },
+      {
+        "chart": "Marks & Spencer India · Women's tops",
+        "sizes": 11,
+        "numbersCompared": 22,
+        "meanDifferenceCm": 0.17,
+        "largestDifferenceCm": 0.5,
+        "within0_5cm": 100.0
+      },
+      {
+        "chart": "Marks & Spencer India · Women's dresses",
+        "sizes": 11,
+        "numbersCompared": 33,
+        "meanDifferenceCm": 0.18,
+        "largestDifferenceCm": 0.5,
+        "within0_5cm": 100.0
+      }
+    ],
+    "numbersCompared": 73,
+    "meanDifferenceCm": 0.16,
+    "largestDifferenceCm": 0.5,
+    "within0_5cm": 100.0,
+    "within1cm": 100.0
+  },
+  "yourSize": {
+    "charts": [
+      {
+        "chart": "Rangriti · Women's kurtas",
+        "shoppers": 600,
+        "exactMeasurementsRightSize": 98.5,
+        "bodyScanRightSize": 90.8,
+        "bodyScanRightSizeOrTheOneOffered": 99.5,
+        "bodyScanTwoSizesOffered": 38.5,
+        "within1cmOfALine": 300,
+        "bothSizesOffered": 97.3,
+        "nearerSizeFirst": 89.3
+      },
+      {
+        "chart": "Marks & Spencer India · Women's tops",
+        "shoppers": 600,
+        "exactMeasurementsRightSize": 100.0,
+        "bodyScanRightSize": 86.7,
+        "bodyScanRightSizeOrTheOneOffered": 98.5,
+        "bodyScanTwoSizesOffered": 49.7,
+        "within1cmOfALine": 300,
+        "bothSizesOffered": 100.0,
+        "nearerSizeFirst": 99.0
+      },
+      {
+        "chart": "Marks & Spencer India · Women's dresses",
+        "shoppers": 600,
+        "exactMeasurementsRightSize": 100.0,
+        "bodyScanRightSize": 87.7,
+        "bodyScanRightSizeOrTheOneOffered": 98.5,
+        "bodyScanTwoSizesOffered": 51.0,
+        "within1cmOfALine": 300,
+        "bothSizesOffered": 100.0,
+        "nearerSizeFirst": 99.0
+      }
+    ],
+    "all": {
+      "shoppers": 1800,
+      "exactMeasurementsRightSize": 99.5,
+      "bodyScanRightSize": 88.4,
+      "bodyScanRightSizeOrTheOneOffered": 98.8,
+      "bodyScanTwoSizesOffered": 46.4,
+      "within1cmOfALine": 900,
+      "bothSizesOffered": 99.1,
+      "nearerSizeFirst": 95.8
+    }
+  },
+  "learning": {
+    "chart": "Rangriti · Women's kurtas",
+    "rows": [
+      {
+        "trueDifferenceCm": 0.0,
+        "reports": 5,
+        "runs": 300,
+        "changedPct": 0.0,
+        "rightDirectionWhenChangedPct": null,
+        "within1cmWhenChangedPct": null,
+        "meanErrorAfterLearningCm": 0.0
+      },
+      {
+        "trueDifferenceCm": 0.0,
+        "reports": 10,
+        "runs": 300,
+        "changedPct": 0.7,
+        "rightDirectionWhenChangedPct": null,
+        "within1cmWhenChangedPct": 0.0,
+        "meanErrorAfterLearningCm": 0.01
+      },
+      {
+        "trueDifferenceCm": 0.0,
+        "reports": 20,
+        "runs": 300,
+        "changedPct": 0.7,
+        "rightDirectionWhenChangedPct": null,
+        "within1cmWhenChangedPct": 0.0,
+        "meanErrorAfterLearningCm": 0.01
+      },
+      {
+        "trueDifferenceCm": 0.0,
+        "reports": 40,
+        "runs": 300,
+        "changedPct": 1.3,
+        "rightDirectionWhenChangedPct": null,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 0.01
+      },
+      {
+        "trueDifferenceCm": 0.0,
+        "reports": 80,
+        "runs": 300,
+        "changedPct": 1.3,
+        "rightDirectionWhenChangedPct": null,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 0.01
+      },
+      {
+        "trueDifferenceCm": 1.0,
+        "reports": 5,
+        "runs": 300,
+        "changedPct": 0.0,
+        "rightDirectionWhenChangedPct": null,
+        "within1cmWhenChangedPct": null,
+        "meanErrorAfterLearningCm": 1.0
+      },
+      {
+        "trueDifferenceCm": 1.0,
+        "reports": 10,
+        "runs": 300,
+        "changedPct": 5.7,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 64.7,
+        "meanErrorAfterLearningCm": 1.01
+      },
+      {
+        "trueDifferenceCm": 1.0,
+        "reports": 20,
+        "runs": 300,
+        "changedPct": 14.3,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 95.3,
+        "meanErrorAfterLearningCm": 0.97
+      },
+      {
+        "trueDifferenceCm": 1.0,
+        "reports": 40,
+        "runs": 300,
+        "changedPct": 36.0,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 99.1,
+        "meanErrorAfterLearningCm": 0.79
+      },
+      {
+        "trueDifferenceCm": 1.0,
+        "reports": 80,
+        "runs": 300,
+        "changedPct": 70.3,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 0.41
+      },
+      {
+        "trueDifferenceCm": -1.0,
+        "reports": 5,
+        "runs": 300,
+        "changedPct": 0.0,
+        "rightDirectionWhenChangedPct": null,
+        "within1cmWhenChangedPct": null,
+        "meanErrorAfterLearningCm": 1.0
+      },
+      {
+        "trueDifferenceCm": -1.0,
+        "reports": 10,
+        "runs": 300,
+        "changedPct": 5.7,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 70.6,
+        "meanErrorAfterLearningCm": 1.01
+      },
+      {
+        "trueDifferenceCm": -1.0,
+        "reports": 20,
+        "runs": 300,
+        "changedPct": 15.7,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 95.7,
+        "meanErrorAfterLearningCm": 0.96
+      },
+      {
+        "trueDifferenceCm": -1.0,
+        "reports": 40,
+        "runs": 300,
+        "changedPct": 40.0,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 0.74
+      },
+      {
+        "trueDifferenceCm": -1.0,
+        "reports": 80,
+        "runs": 300,
+        "changedPct": 76.0,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 0.36
+      },
+      {
+        "trueDifferenceCm": 2.0,
+        "reports": 5,
+        "runs": 300,
+        "changedPct": 0.0,
+        "rightDirectionWhenChangedPct": null,
+        "within1cmWhenChangedPct": null,
+        "meanErrorAfterLearningCm": 2.0
+      },
+      {
+        "trueDifferenceCm": 2.0,
+        "reports": 10,
+        "runs": 300,
+        "changedPct": 28.3,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 96.5,
+        "meanErrorAfterLearningCm": 1.54
+      },
+      {
+        "trueDifferenceCm": 2.0,
+        "reports": 20,
+        "runs": 300,
+        "changedPct": 63.3,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 98.9,
+        "meanErrorAfterLearningCm": 0.92
+      },
+      {
+        "trueDifferenceCm": 2.0,
+        "reports": 40,
+        "runs": 300,
+        "changedPct": 97.3,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 0.38
+      },
+      {
+        "trueDifferenceCm": 2.0,
+        "reports": 80,
+        "runs": 300,
+        "changedPct": 100.0,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 0.21
+      },
+      {
+        "trueDifferenceCm": -2.0,
+        "reports": 5,
+        "runs": 300,
+        "changedPct": 0.0,
+        "rightDirectionWhenChangedPct": null,
+        "within1cmWhenChangedPct": null,
+        "meanErrorAfterLearningCm": 2.0
+      },
+      {
+        "trueDifferenceCm": -2.0,
+        "reports": 10,
+        "runs": 300,
+        "changedPct": 30.7,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 98.9,
+        "meanErrorAfterLearningCm": 1.49
+      },
+      {
+        "trueDifferenceCm": -2.0,
+        "reports": 20,
+        "runs": 300,
+        "changedPct": 69.7,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 99.0,
+        "meanErrorAfterLearningCm": 0.82
+      },
+      {
+        "trueDifferenceCm": -2.0,
+        "reports": 40,
+        "runs": 300,
+        "changedPct": 96.0,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 99.3,
+        "meanErrorAfterLearningCm": 0.39
+      },
+      {
+        "trueDifferenceCm": -2.0,
+        "reports": 80,
+        "runs": 300,
+        "changedPct": 100.0,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 0.23
+      },
+      {
+        "trueDifferenceCm": 3.0,
+        "reports": 5,
+        "runs": 300,
+        "changedPct": 0.0,
+        "rightDirectionWhenChangedPct": null,
+        "within1cmWhenChangedPct": null,
+        "meanErrorAfterLearningCm": 3.0
+      },
+      {
+        "trueDifferenceCm": 3.0,
+        "reports": 10,
+        "runs": 300,
+        "changedPct": 72.3,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 1.2
+      },
+      {
+        "trueDifferenceCm": 3.0,
+        "reports": 20,
+        "runs": 300,
+        "changedPct": 97.0,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 97.9,
+        "meanErrorAfterLearningCm": 0.61
+      },
+      {
+        "trueDifferenceCm": 3.0,
+        "reports": 40,
+        "runs": 300,
+        "changedPct": 100.0,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 0.38
+      },
+      {
+        "trueDifferenceCm": 3.0,
+        "reports": 80,
+        "runs": 300,
+        "changedPct": 100.0,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 0.25
+      },
+      {
+        "trueDifferenceCm": -3.0,
+        "reports": 5,
+        "runs": 300,
+        "changedPct": 0.0,
+        "rightDirectionWhenChangedPct": null,
+        "within1cmWhenChangedPct": null,
+        "meanErrorAfterLearningCm": 3.0
+      },
+      {
+        "trueDifferenceCm": -3.0,
+        "reports": 10,
+        "runs": 300,
+        "changedPct": 65.0,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 1.39
+      },
+      {
+        "trueDifferenceCm": -3.0,
+        "reports": 20,
+        "runs": 300,
+        "changedPct": 97.7,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 96.2,
+        "meanErrorAfterLearningCm": 0.57
+      },
+      {
+        "trueDifferenceCm": -3.0,
+        "reports": 40,
+        "runs": 300,
+        "changedPct": 100.0,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 99.7,
+        "meanErrorAfterLearningCm": 0.38
+      },
+      {
+        "trueDifferenceCm": -3.0,
+        "reports": 80,
+        "runs": 300,
+        "changedPct": 100.0,
+        "rightDirectionWhenChangedPct": 100.0,
+        "within1cmWhenChangedPct": 100.0,
+        "meanErrorAfterLearningCm": 0.26
+      }
+    ],
+    "summary": {
+      "trueChartChangedPct": {
+        "5": 0.0,
+        "10": 0.7,
+        "20": 0.7,
+        "40": 1.3,
+        "80": 1.3
+      },
+      "realDifferenceFoundPct_20plusReports": 76.3,
+      "rightDirectionWhenChangedPct_20plusReports": 100.0,
+      "changedWithFewerThan10Reports": 0.0
+    }
+  },
+  "copyingMistakes": {
+    "byKind": {
+      "wrong unit chosen": {
+        "tried": 15,
+        "caughtPct": 100.0
+      },
+      "two rows swapped": {
+        "tried": 15,
+        "caughtPct": 100.0
+      },
+      "same size label twice": {
+        "tried": 15,
+        "caughtPct": 100.0
+      },
+      "extra digit (86 → 860)": {
+        "tried": 15,
+        "caughtPct": 100.0
+      },
+      "digit left out (86 → 8)": {
+        "tried": 15,
+        "caughtPct": 100.0
+      },
+      "words in a number cell": {
+        "tried": 15,
+        "caughtPct": 100.0
+      },
+      "a size missing the main measurement": {
+        "tried": 15,
+        "caughtPct": 100.0
+      },
+      "only one size copied": {
+        "tried": 15,
+        "caughtPct": 100.0
+      },
+      "two digits swapped (86 → 68)": {
+        "tried": 5,
+        "caughtPct": 100.0
+      }
+    },
+    "brokenCharts": 125,
+    "caughtPct": 100.0,
+    "cleanCharts": 406,
+    "falseAlarmPct": 0.0,
+    "cleanWithAWarningPct": 0.0
+  },
+  "seconds": 336.1
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" width="800" height="660">
+  <!-- Indigo tee: a real tee's proportions (shoulder to hem ≈ 1.33 × body width), knit grain,
+       rounded-body shading, folds and stitching. Shading stays inside the outline (clipPath),
+       so the garment's edge, which the anchors are read from, is clean. -->
+  <defs>
+    <clipPath id="tee"><path d="M146 18 Q200 52 254 18 L330 40 L394 120 L340 156 L306 120 L307 296 Q200 305 93 296 L94 120 L60 156 L6 120 L70 40 Z"/></clipPath>
+    <linearGradient id="base" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#23427F"/><stop offset="1" stop-color="#1A3366"/></linearGradient>
+    <linearGradient id="round" x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".2" stop-color="#000" stop-opacity=".06"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".08"/><stop offset=".62" stop-color="#fff" stop-opacity=".02"/>
+      <stop offset=".82" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".36"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="knit" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.2 0.8" numOctaves="2" seed="7"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 0 0 0 -0.55"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#tee)">
+    <rect width="400" height="330" fill="url(#base)"/>
+    <rect y="150" width="400" height="16" fill="#F0A830"/>
+    <rect y="172" width="400" height="5" fill="#F5EFE6"/>
+    <rect width="400" height="330" filter="url(#knit)" opacity=".25"/>
+    <rect x="94" width="213" height="330" fill="url(#round)"/>
+    <g filter="url(#soft)" fill="none" stroke-linecap="round">
+      <path d="M100 126 Q138 160 168 214" stroke="#000" stroke-opacity=".3" stroke-width="9"/>
+      <path d="M300 126 Q262 162 234 222" stroke="#000" stroke-opacity=".3" stroke-width="9"/>
+      <path d="M112 252 Q200 238 290 254" stroke="#000" stroke-opacity=".2" stroke-width="10"/>
+      <path d="M120 236 Q200 224 282 238" stroke="#fff" stroke-opacity=".09" stroke-width="7"/>
+      <path d="M150 44 Q200 74 250 44" stroke="#000" stroke-opacity=".28" stroke-width="8"/>
+      <path d="M78 44 Q90 82 95 122" stroke="#000" stroke-opacity=".3" stroke-width="7"/>
+      <path d="M322 44 Q310 82 305 122" stroke="#000" stroke-opacity=".3" stroke-width="7"/>
+      <path d="M30 112 L72 76" stroke="#000" stroke-opacity=".2" stroke-width="7"/>
+      <path d="M370 112 L328 76" stroke="#000" stroke-opacity=".2" stroke-width="7"/>
+    </g>
+    <g fill="none" stroke="#0D1D40" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="3 2.4">
+      <path d="M93 289 Q200 298 307 289"/>
+      <path d="M14 114 L65 148"/><path d="M386 114 L335 148"/>
+      <path d="M79 44 Q91 82 96 122"/><path d="M321 44 Q309 82 304 122"/>
+    </g>
+  </g>
+  <path d="M146 18 Q200 52 254 18 L246 30 Q200 62 154 30 Z" fill="#F0A830"/>
+  <path d="M150 24 Q200 57 250 24" fill="none" stroke="#B5770F" stroke-width="1" stroke-dasharray="1.4 1.8"/>
+</svg>

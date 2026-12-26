@@ -1,0 +1,58 @@
+# A real WordPress + WooCommerce shop for testing the FitVerse plugin (Phase 23). Test only: nothing
+# here ships with FitVerse. WordPress (GPL-2.0) and WooCommerce (GPL-3.0) are downloaded at setup.
+#   docker compose up -d && sh setup.sh        shop at http://localhost:8099 (admin / see setup.sh)
+name: fitverse-realshop
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: shop
+      MYSQL_USER: shop
+      MYSQL_PASSWORD: shop-test-only
+      MYSQL_ROOT_PASSWORD: shop-root-test-only
+    volumes: [db:/var/lib/mysql]
+  wp:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports: ["127.0.0.1:8099:8099"]
+    # The shop's address is localhost:8099, and WordPress calls itself there to run background jobs
+    # (WP-Cron, WooCommerce's Action Scheduler). Serve on 8099 inside the container too, so they run as in a real shop.
+    command: ["sh", "-c", "sed -i 's/^Listen 80$/Listen 8099/' /etc/apache2/ports.conf && sed -i 's/<VirtualHost \\*:80>/<VirtualHost *:8099>/' /etc/apache2/sites-available/000-default.conf && exec docker-entrypoint.sh apache2-foreground"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: shop
+      WORDPRESS_DB_PASSWORD: shop-test-only
+      WORDPRESS_DB_NAME: shop
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_HOME', 'http://localhost:8099' );
+        define( 'WP_SITEURL', 'http://localhost:8099' );
+        define( 'WP_MEMORY_LIMIT', '256M' );      // WooCommerce 11 alone peaks at ~125 MB
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - wp:/var/www/html
+      - ../fitverse-woocommerce:/var/www/html/wp-content/plugins/fitverse-woocommerce:ro
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./scripts:/scripts:ro
+  cli:
+    image: wordpress:cli-php8.3
+    depends_on: [wp]
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: shop
+      WORDPRESS_DB_PASSWORD: shop-test-only
+      WORDPRESS_DB_NAME: shop
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_HOME', 'http://localhost:8099' );
+        define( 'WP_SITEURL', 'http://localhost:8099' );
+        define( 'WP_MEMORY_LIMIT', '256M' );      // WooCommerce 11 alone peaks at ~125 MB
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - wp:/var/www/html
+      - ../fitverse-woocommerce:/var/www/html/wp-content/plugins/fitverse-woocommerce:ro
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./scripts:/scripts:ro
+    entrypoint: ["sleep", "infinity"]
+volumes:
+  db:
+  wp:

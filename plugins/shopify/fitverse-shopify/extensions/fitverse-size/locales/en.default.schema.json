@@ -1,0 +1,25 @@
+{
+  "fitverse": {
+    "embed": {
+      "name": "FitVerse",
+      "url": "FitVerse address",
+      "url_info": "Leave as is unless FitVerse gave you another address.",
+      "key": "Publishable key",
+      "key_info": "Brand Hub → Keys (pk_live_…). Add this store's domain to the key.",
+      "fitid": "Fit ID connection (optional)",
+      "fitid_info": "Brand Hub → Fit ID & plugins → a website connection with this store's address. Shoppers say yes once and see their size on every product."
+    },
+    "block": {
+      "name": "Find my size",
+      "label": "Button text",
+      "note": "Small print",
+      "match": "Match products by",
+      "match_sku": "SKU (first variant)",
+      "match_handle": "Handle",
+      "bg": "Button colour",
+      "fg": "Text colour",
+      "radius": "Corner roundness",
+      "space": "Space around"
+    }
+  }
+}

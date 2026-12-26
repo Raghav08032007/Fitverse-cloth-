@@ -1,0 +1,556 @@
+{
+  "shop": {
+    "wordpress": "7.2",
+    "plugins": [
+      {
+        "name": "akismet",
+        "version": "5.7.2"
+      },
+      {
+        "name": "fitverse-woocommerce",
+        "version": "1.2.0"
+      },
+      {
+        "name": "hello",
+        "version": "1.7.2"
+      },
+      {
+        "name": "woocommerce",
+        "version": "11.4.1"
+      },
+      {
+        "name": "fitverse-test-host",
+        "version": ""
+      },
+      {
+        "name": "fitverse-test-nomail",
+        "version": ""
+      }
+    ],
+    "order storage": "posts"
+  },
+  "passed": 21,
+  "scenarios": 21,
+  "seconds": 170,
+  "results": [
+    {
+      "scenario": "paid, then completed: sent once",
+      "order": "214",
+      "ok": true,
+      "stored": [
+        [
+          "KAN-KURTA",
+          "M",
+          1,
+          0,
+          null,
+          null
+        ],
+        [
+          "KAN-TOP",
+          "L",
+          2,
+          0,
+          null,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "KAN-KURTA",
+          "M",
+          1,
+          0,
+          null,
+          null
+        ],
+        [
+          "KAN-TOP",
+          "L",
+          2,
+          0,
+          null,
+          null
+        ]
+      ],
+      "messages per step": [
+        1,
+        0
+      ],
+      "messages allowed": [
+        1,
+        0
+      ]
+    },
+    {
+      "scenario": "refund naming an item, reason 'Too tight'",
+      "order": "215",
+      "ok": true,
+      "stored": [
+        [
+          "KAN-KURTA",
+          "M",
+          1,
+          1,
+          "small",
+          null
+        ],
+        [
+          "KAN-TOP",
+          "L",
+          2,
+          0,
+          null,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "KAN-KURTA",
+          "M",
+          1,
+          1,
+          "small",
+          null
+        ],
+        [
+          "KAN-TOP",
+          "L",
+          2,
+          0,
+          null,
+          null
+        ]
+      ],
+      "messages per step": [
+        1,
+        1
+      ],
+      "messages allowed": [
+        1,
+        1
+      ]
+    },
+    {
+      "scenario": "two refunds of one line, reason in Hinglish",
+      "order": "217",
+      "ok": true,
+      "stored": [
+        [
+          "KAN-TOP",
+          "S",
+          2,
+          2,
+          "large",
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "KAN-TOP",
+          "S",
+          2,
+          2,
+          "large",
+          null
+        ]
+      ],
+      "messages per step": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "scenario": "refund deleted by staff",
+      "order": "220",
+      "ok": true,
+      "stored": [
+        [
+          "KAN-SHIRT",
+          "XL",
+          1,
+          0,
+          null,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "KAN-SHIRT",
+          "XL",
+          1,
+          0,
+          null,
+          null
+        ]
+      ],
+      "messages per step": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "scenario": "status set to Refunded (WooCommerce makes the refund)",
+      "order": "222",
+      "ok": true,
+      "stored": [
+        [
+          "KAN-KURTA",
+          "L",
+          1,
+          1,
+          null,
+          null
+        ],
+        [
+          "KAN-SHIRT",
+          "M",
+          1,
+          1,
+          null,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "KAN-KURTA",
+          "L",
+          1,
+          1,
+          null,
+          null
+        ],
+        [
+          "KAN-SHIRT",
+          "M",
+          1,
+          1,
+          null,
+          null
+        ]
+      ],
+      "messages per step": [
+        1,
+        1
+      ]
+    },
+    {
+      "scenario": "full refund with a Tamil reason",
+      "order": "224",
+      "ok": true,
+      "stored": [
+        [
+          "KAN-KURTA",
+          "S",
+          1,
+          1,
+          "large",
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "KAN-KURTA",
+          "S",
+          1,
+          1,
+          "large",
+          null
+        ]
+      ],
+      "messages per step": [
+        1,
+        1
+      ]
+    },
+    {
+      "scenario": "money back, no item named, one item",
+      "order": "226",
+      "ok": true,
+      "stored": [
+        [
+          "KAN-TOP",
+          "M",
+          1,
+          1,
+          "small",
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "KAN-TOP",
+          "M",
+          1,
+          1,
+          "small",
+          null
+        ]
+      ],
+      "messages per step": [
+        1,
+        1
+      ]
+    },
+    {
+      "scenario": "shipping refunded: not a return",
+      "order": "228",
+      "ok": true,
+      "stored": [
+        [
+          "KAN-TOP",
+          "M",
+          1,
+          0,
+          null,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "KAN-TOP",
+          "M",
+          1,
+          0,
+          null,
+          null
+        ]
+      ],
+      "messages per step": [
+        1,
+        0
+      ]
+    },
+    {
+      "scenario": "cancelled after paying",
+      "order": "230",
+      "ok": true,
+      "stored": null,
+      "expected": null,
+      "messages per step": [
+        1,
+        1
+      ]
+    },
+    {
+      "scenario": "moved to the bin",
+      "order": "231",
+      "ok": true,
+      "stored": null,
+      "expected": null,
+      "messages per step": [
+        1,
+        1
+      ]
+    },
+    {
+      "scenario": "moved to the bin, then restored",
+      "order": "232",
+      "ok": true,
+      "stored": [
+        [
+          "KAN-KURTA",
+          "XL",
+          1,
+          0,
+          null,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "KAN-KURTA",
+          "XL",
+          1,
+          0,
+          null,
+          null
+        ]
+      ],
+      "messages per step": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "scenario": "deleted for good",
+      "order": "233",
+      "ok": true,
+      "stored": null,
+      "expected": null,
+      "messages per step": [
+        1,
+        1
+      ]
+    },
+    {
+      "scenario": "never paid: pending",
+      "order": "234",
+      "ok": true,
+      "stored": null,
+      "expected": null,
+      "messages per step": [
+        0
+      ],
+      "messages allowed": [
+        0
+      ]
+    },
+    {
+      "scenario": "never paid: on hold",
+      "order": "235",
+      "ok": true,
+      "stored": null,
+      "expected": null,
+      "messages per step": [
+        0
+      ],
+      "messages allowed": [
+        0
+      ]
+    },
+    {
+      "scenario": "payment failed",
+      "order": "236",
+      "ok": true,
+      "stored": null,
+      "expected": null,
+      "messages per step": [
+        0
+      ],
+      "messages allowed": [
+        0
+      ]
+    },
+    {
+      "scenario": "staff change a quantity after sending",
+      "order": "237",
+      "ok": true,
+      "stored": [
+        [
+          "KAN-TOP",
+          "XL",
+          3,
+          0,
+          null,
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "KAN-TOP",
+          "XL",
+          3,
+          0,
+          null,
+          null
+        ]
+      ],
+      "messages per step": [
+        1,
+        1
+      ]
+    },
+    {
+      "scenario": "FitVerse down when paid and refunded, back later",
+      "order": "238",
+      "ok": true,
+      "stored": [
+        [
+          "KAN-KURTA",
+          "M",
+          1,
+          1,
+          "small",
+          null
+        ]
+      ],
+      "expected": [
+        [
+          "KAN-KURTA",
+          "M",
+          1,
+          1,
+          "small",
+          null
+        ]
+      ],
+      "messages per step": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "scenario": "FitVerse down when cancelled, back later",
+      "order": "240",
+      "ok": true,
+      "stored": null,
+      "expected": null,
+      "messages per step": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "scenario": "FitVerse down when binned, back later",
+      "order": "241",
+      "ok": true,
+      "stored": null,
+      "expected": null,
+      "messages per step": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "scenario": "storefront checkout after a size check",
+      "order": "242",
+      "ok": true,
+      "stored": [
+        [
+          "KAN-KURTA",
+          "M",
+          1,
+          0,
+          null,
+          "M"
+        ]
+      ],
+      "expected": [
+        [
+          "KAN-KURTA",
+          "M",
+          1,
+          0,
+          null,
+          "M"
+        ]
+      ],
+      "status": "processing",
+      "messages": 1
+    },
+    {
+      "scenario": "past orders: Send the last 60 days (admin screen)",
+      "ok": true,
+      "nothing before pressing": true,
+      "button worked": true,
+      "orders right": 12,
+      "orders": 12,
+      "cancelled one left out": true,
+      "progress shown": "Done: 124 orders sent, 0 will be tried again automatically.",
+      "seconds until done": 5
+    }
+  ]
+}

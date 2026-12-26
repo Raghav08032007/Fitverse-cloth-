@@ -1,0 +1,33 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+web/test-results/
+web/playwright-report/
+.playwright-cli/
+.taste-skill/
+.DS_Store
+api/models/
+web/public/mediapipe/
+api/media/
+api/eval_data/
+backups/
+# local tools and logs
+.claude/
+.playwright/
+.vscode/
+.e2e.txt
+*.log
+# model weights are downloaded (see README): too big for git
+ai-cloud/lama/
+*.pt
+*.onnx
+*.onnx_data
+*.task
+*.tflite
+*.safetensors

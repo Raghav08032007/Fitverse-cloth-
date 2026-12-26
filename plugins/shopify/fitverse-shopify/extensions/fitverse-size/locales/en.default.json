@@ -1,0 +1,10 @@
+{
+  "fitverse": {
+    "embed": {
+      "missing": "FitVerse: add your publishable key in App embeds → FitVerse."
+    },
+    "block": {
+      "no_sku": "FitVerse: this product has no SKU. Add one, or match products by handle."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+1147 photos in 'test'
+A. Auto-tagging, 1147 held-out photos, 31 garment types
+   category 73.1%   kind (top/bottom/one-piece/layer/footwear/accessory) 90.4%
+   main colour: same colour 70.1%, exact name 45.7% (n=1131)
+   style 73.6% (n=1147)
+   category confidence >= 0.5: precision 76.8% on 92% of photos (the rest are shown to the shopper to confirm)
+   category confidence >= 0.7: precision 83.1% on 74% of photos (the rest are shown to the shopper to confirm)
+   category confidence >= 0.9: precision 91.3% on 53% of photos (the rest are shown to the shopper to confirm)
+   weakest types: Flats 2/40, Jackets 10/40, Dupatta 14/40, Capris 15/40, Dresses 19/40, Stoles 15/30, Casual Shoes 22/40, Sweaters 24/40
+   top confusions: [(('Dupatta', 'kurti'), 17), (('Flats', 'heels'), 15), (('Casual Shoes', 'sports_shoes'), 14), (('Sandals', 'flip_flops'), 14), (('Dresses', 'kurti'), 13), (('Flats', 'flip_flops'), 13), (('Jackets', 'sweatshirt'), 12), (('Stoles', 'kurti'), 12)]
+B. Person photos (privacy)
+   clothing photos worn by a model flagged as 'person': 614/757 = 81.1% (these keep tags only; no picture stored)
+   footwear product photos flagged (no person; picture dropped needlessly): 76/280 = 27.1%
+C. Occasion Planner on real photos (300 wardrobes of 30 auto-tagged pieces each)
+   occasion      precision (auto tags, checked on true labels) | random outfits | found when possible
+   office         75.6% of 1484                              |  49.3%        | 100.0%
+   interview      41.7% of 1058                              |   6.0%        | 96.7%
+   wedding        44.6% of 1100                              |   5.7%        | 98.5%
+   temple         49.6% of 1122                              |   5.5%        | 98.9%
+   festival       75.5% of 1472                              |  41.4%        | 100.0%
+   party          58.2% of 1477                              |  37.7%        | 100.0%
+   casual         82.8% of 1497                              |  84.1%        | 100.0%
+   travel         77.6% of 1497                              |  82.8%        | 100.0%
+   ALL            65.2% of 10707                             |  42.7%        | 99.3%
+D. Packing lists (150 trips of 3–7 days, 0–2 special days, wardrobes of 40)
+   days with an outfit 99.7%; those outfits valid on true labels 75.3%
+   pieces packed 8.3 per trip vs 11.2 for one outfit + shoes per day (25% fewer)
+E. Upload → cut-out + person check + tags: median 0.94 s on CPU (first 3.0 s loads models)

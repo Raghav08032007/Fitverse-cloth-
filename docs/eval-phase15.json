@@ -1,0 +1,153 @@
+{
+  "web": {
+    "dictionaries": 23,
+    "englishStrings": 637,
+    "keyMismatches": [],
+    "placeholderMismatches": [],
+    "tagMismatches": [],
+    "wrongScript": [],
+    "sameAsEnglish": {
+      "ta": [],
+      "hi": []
+    },
+    "parseErrors": [],
+    "translated_ta": 1.0,
+    "translated_hi": 1.0,
+    "ok": true
+  },
+  "server": {
+    "catalogEntries": 87,
+    "messagesFound": 133,
+    "byWhereShown": {
+      "Brand Hub (English by design)": {
+        "found": 39,
+        "translated": 9,
+        "missing": [
+          "We couldn't stop your shop's subscription at Razorpay just now, so nothing was deleted. Try again in a minute.",
+          "Enter your brand or shop name.",
+          "Use letters, numbers, dots, dashes or underscores.",
+          "Choose a category.",
+          "Choose slim, regular or relaxed.",
+          "Each size label can appear once.",
+          "Create your brand first.",
+          "That API key isn't valid.",
+          "You already have a brand.",
+          "You already have a product with this SKU.",
+          "Choose a CSV file.",
+          "Choose a key type.",
+          "Add the website domain the widget will run on.",
+          "Key not found.",
+          "Sign in, or send your secret key.",
+          "No Fit Verified code like that for your brand.",
+          "This code was already used or its exchange window has ended.",
+          "No product with that SKU.",
+          "This FitVerse key isn't valid.",
+          "This website isn't on the key's allowed domains.",
+          "Unknown Fit ID connection.",
+          "Ask for at least one sku.",
+          "Set up your brand first.",
+          "Use https:// (http:// only for localhost).",
+          "That address isn't valid.",
+          "A site is just https://your-shop.com, without a path.",
+          "Pick at least one.",
+          "Add your shop's site or a redirect address.",
+          "A widget connection needs your shop's site.",
+          "No such connection."
+        ],
+        "coverage": 0.2308
+      },
+      "Wardrobe and Looks (not in Phase 15)": {
+        "found": 45,
+        "translated": 6,
+        "missing": [
+          "Answer the three questions about your undertone.",
+          "Unknown face shape.",
+          "Sign in to use pieces from your wardrobe.",
+          "Pick pieces from your own wardrobe.",
+          "That look doesn't exist.",
+          "Unknown occasion.",
+          "Give the look a name.",
+          "The look details aren't valid JSON.",
+          "A look needs something in it: an outfit, accessories, hair colour, makeup or a photo.",
+          "This look has no photo.",
+          "No such photo on this board.",
+          "That piece isn't in your wardrobe.",
+          "No picture for this piece.",
+          "Pick a category from the list.",
+          "Pick a style from the list.",
+          "Pick a pattern from the list.",
+          "Pick at least one colour.",
+          "Some of those pieces aren't in your wardrobe.",
+          "Pick an occasion from the list.",
+          "Unknown occasion for a trip day.",
+          "The end date must be on or after the start date.",
+          "Trips can be up to 31 days.",
+          "That occasion isn't on your calendar.",
+          "Delete some past occasions first.",
+          "Pick an outfit for that day first.",
+          "This board doesn't exist or was deleted.",
+          "Only the person who made the board can change it.",
+          "The title needs 2 to 80 characters.",
+          "Only the person who made the board can delete it.",
+          "Add a name.",
+          "This board is closed.",
+          "Pick pieces from your wardrobe or one of your saved looks.",
+          "Pick one of your own saved looks.",
+          "This board already has 60 looks.",
+          "That look isn't on this board.",
+          "Only the person who added it or the board's owner can remove it.",
+          "No such picture on this board.",
+          "Voting has closed on this board.",
+          "Add your name so the family knows who voted."
+        ],
+        "coverage": 0.1333
+      },
+      "developer only": {
+        "found": 5,
+        "translated": 0,
+        "missing": [
+          "Expected a JSON body.",
+          "The 3D body service isn't running. Start it with start-anny.bat in C:/fitverse-ai.",
+          "Send JSON.",
+          "Missing upload header.",
+          "Send JSON with Content-Type: application/json."
+        ],
+        "coverage": 0.0
+      },
+      "shopper": {
+        "found": 44,
+        "translated": 44,
+        "missing": [],
+        "coverage": 1.0
+      }
+    },
+    "catalogProblems": [],
+    "resetEmail": {
+      "ta": true,
+      "hi": true
+    }
+  },
+  "sentences": {
+    "fitSentencesChecked": 264,
+    "fitSentenceProblems": [],
+    "scanNotesChecked": 116,
+    "scanNoteProblems": [],
+    "measurementNames": 12
+  },
+  "returnReasons": {
+    "tamilHindiTanglish": {
+      "n": 42,
+      "accuracy": 1.0,
+      "precisionOfFitCalls": 1.0,
+      "recallOfFitReasons": 1.0,
+      "wrong": []
+    },
+    "englishHinglish": {
+      "n": 20,
+      "accuracy": 1.0,
+      "precisionOfFitCalls": 1.0,
+      "recallOfFitReasons": 1.0,
+      "wrong": []
+    }
+  }
+}

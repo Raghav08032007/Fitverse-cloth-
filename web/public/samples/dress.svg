@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="800" height="840">
+  <!-- Polka dress: knee length (shoulder to hem ≈ 2 × bodice width), A-line skirt with soft
+       flutes from the waist, fabric grain and shading, all kept inside the outline (clipPath). -->
+  <defs>
+    <clipPath id="d"><path d="M136 20 Q200 70 264 20 L300 34 L336 92 L304 112 L290 96 L286 185 Q318 290 346 384 Q200 402 54 384 Q82 290 114 185 L110 96 L96 112 L64 92 L100 34 Z"/></clipPath>
+    <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <rect width="30" height="30" fill="#C93D2B"/>
+      <circle cx="8" cy="8" r="4" fill="#F7D9C4"/><circle cx="23" cy="22" r="2.5" fill="#F0A830"/>
+    </pattern>
+    <linearGradient id="round" x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".2" stop-color="#000" stop-opacity=".05"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".09"/><stop offset=".62" stop-color="#fff" stop-opacity=".02"/>
+      <stop offset=".82" stop-color="#000" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".32"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="weave" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.5 1.5" numOctaves="2" seed="5"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 0 0 0 -0.55"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#d)">
+    <rect width="400" height="420" fill="url(#dots)"/>
+    <rect width="400" height="420" filter="url(#weave)" opacity=".16"/>
+    <rect x="110" width="180" height="190" fill="url(#round)"/>
+    <rect x="54" y="190" width="292" height="230" fill="url(#round)"/>
+    <g filter="url(#soft)" fill="none" stroke-linecap="round">
+      <path d="M114 104 Q140 130 160 170" stroke="#000" stroke-opacity=".24" stroke-width="8"/>
+      <path d="M286 104 Q260 130 240 170" stroke="#000" stroke-opacity=".24" stroke-width="8"/>
+      <path d="M140 46 Q200 86 260 46" stroke="#000" stroke-opacity=".22" stroke-width="8"/>
+      <path d="M140 204 Q118 300 98 382" stroke="#000" stroke-opacity=".26" stroke-width="10"/>
+      <path d="M170 208 Q162 300 152 388" stroke="#fff" stroke-opacity=".1" stroke-width="9"/>
+      <path d="M200 208 Q200 300 200 392" stroke="#000" stroke-opacity=".22" stroke-width="10"/>
+      <path d="M230 208 Q238 300 248 388" stroke="#fff" stroke-opacity=".1" stroke-width="9"/>
+      <path d="M260 204 Q282 300 302 382" stroke="#000" stroke-opacity=".26" stroke-width="10"/>
+    </g>
+    <path d="M114 178 Q200 194 286 178 L287 198 Q200 214 113 198 Z" fill="#7A1E14"/>
+    <g fill="none" stroke="#6A170E" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="3 2.4">
+      <path d="M58 377 Q200 395 342 377"/>
+    </g>
+  </g>
+</svg>

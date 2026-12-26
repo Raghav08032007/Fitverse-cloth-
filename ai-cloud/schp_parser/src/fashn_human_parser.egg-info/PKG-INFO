@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: fashn-human-parser
+Version: 0.9.0+fitverse.schp
+Summary: FitVerse drop-in parser for FASHN VTON: SCHP (MIT) ATR model behind the fashn_human_parser interface
+License: MIT
+Requires-Python: >=3.9
+Requires-Dist: numpy
+Requires-Dist: opencv-python
+Requires-Dist: onnxruntime-gpu

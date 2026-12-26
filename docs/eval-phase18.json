@@ -1,0 +1,523 @@
+{
+  "phase": 18,
+  "what": "Wording review",
+  "lines": {
+    "wordLists": 24,
+    "englishLines": 672,
+    "withBlanks": 59,
+    "withMarks": 16,
+    "translations": 3360,
+    "idsAgreeWebAndServer": 672,
+    "idsAgreePct": 100.0,
+    "differentLinesSharingAnId": 0,
+    "sameEnglishAndKeyInSeveralLists": 23
+  },
+  "check": {
+    "realTranslations": 3360,
+    "falseAlarms": 4,
+    "falseAlarmPct": 0.12,
+    "falseAlarmExamples": [
+      {
+        "file": "src/components/Nav.tsx",
+        "key": "studio",
+        "lang": "ta",
+        "english": "{name}'s studio",
+        "text": "என் ஸ்டுடியோ",
+        "web": [
+          "blanks"
+        ],
+        "server": [
+          "blanks"
+        ]
+      },
+      {
+        "file": "src/components/Nav.tsx",
+        "key": "studio",
+        "lang": "te",
+        "english": "{name}'s studio",
+        "text": "నా స్టూడియో",
+        "web": [
+          "blanks"
+        ],
+        "server": [
+          "blanks"
+        ]
+      },
+      {
+        "file": "src/components/Nav.tsx",
+        "key": "studio",
+        "lang": "kn",
+        "english": "{name}'s studio",
+        "text": "ನನ್ನ ಸ್ಟುಡಿಯೋ",
+        "web": [
+          "blanks"
+        ],
+        "server": [
+          "blanks"
+        ]
+      },
+      {
+        "file": "src/components/Nav.tsx",
+        "key": "studio",
+        "lang": "ml",
+        "english": "{name}'s studio",
+        "text": "എന്റെ സ്റ്റുഡിയോ",
+        "web": [
+          "blanks"
+        ],
+        "server": [
+          "blanks"
+        ]
+      }
+    ],
+    "broken": 8044,
+    "caughtByWebPct": 100.0,
+    "caughtByServerPct": 100.0,
+    "byKind": {
+      "a {blank} added": {
+        "tried": 3360,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a <b> mark added": {
+        "tried": 3280,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a {blank} left out": {
+        "tried": 291,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a {blank} translated": {
+        "tried": 291,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a {blank} doubled": {
+        "tried": 291,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a {blank} misspelt": {
+        "tried": 291,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a <b> mark left out": {
+        "tried": 80,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "a <b> mark changed": {
+        "tried": 80,
+        "web": 100.0,
+        "server": 100.0
+      },
+      "<b> marks turned round": {
+        "tried": 80,
+        "web": 100.0,
+        "server": 100.0
+      }
+    },
+    "webAndServerDisagree": 0
+  },
+  "tapping": {
+    "byDevice": {
+      "desktop": {
+        "tapped": 1159,
+        "right": 1159
+      },
+      "mobile": {
+        "tapped": 620,
+        "right": 620
+      }
+    },
+    "pages": [
+      {
+        "page": "/studio",
+        "lang": "ta",
+        "onScreen": 106,
+        "listed": 106,
+        "tried": 117,
+        "right": 117,
+        "wrong": []
+      },
+      {
+        "page": "/studio/sizes",
+        "lang": "ta",
+        "onScreen": 45,
+        "listed": 45,
+        "tried": 49,
+        "right": 49,
+        "wrong": []
+      },
+      {
+        "page": "/studio/measurements",
+        "lang": "ta",
+        "onScreen": 74,
+        "listed": 74,
+        "tried": 91,
+        "right": 91,
+        "wrong": []
+      },
+      {
+        "page": "/studio/settings",
+        "lang": "ta",
+        "onScreen": 35,
+        "listed": 35,
+        "tried": 34,
+        "right": 34,
+        "wrong": []
+      },
+      {
+        "page": "/studio/fit-id",
+        "lang": "ta",
+        "onScreen": 40,
+        "listed": 40,
+        "tried": 44,
+        "right": 44,
+        "wrong": []
+      },
+      {
+        "page": "/tailors",
+        "lang": "ta",
+        "onScreen": 9,
+        "listed": 9,
+        "tried": 7,
+        "right": 7,
+        "wrong": []
+      },
+      {
+        "page": "/trends",
+        "lang": "ta",
+        "onScreen": 25,
+        "listed": 25,
+        "tried": 56,
+        "right": 56,
+        "wrong": []
+      },
+      {
+        "page": "/studio",
+        "lang": "ml",
+        "onScreen": 106,
+        "listed": 106,
+        "tried": 114,
+        "right": 114,
+        "wrong": []
+      },
+      {
+        "page": "/studio/sizes",
+        "lang": "ml",
+        "onScreen": 53,
+        "listed": 53,
+        "tried": 49,
+        "right": 49,
+        "wrong": []
+      },
+      {
+        "page": "/studio/measurements",
+        "lang": "ml",
+        "onScreen": 74,
+        "listed": 74,
+        "tried": 91,
+        "right": 91,
+        "wrong": []
+      },
+      {
+        "page": "/studio/settings",
+        "lang": "ml",
+        "onScreen": 35,
+        "listed": 35,
+        "tried": 34,
+        "right": 34,
+        "wrong": []
+      },
+      {
+        "page": "/studio/fit-id",
+        "lang": "ml",
+        "onScreen": 40,
+        "listed": 40,
+        "tried": 44,
+        "right": 44,
+        "wrong": []
+      },
+      {
+        "page": "/tailors",
+        "lang": "ml",
+        "onScreen": 9,
+        "listed": 9,
+        "tried": 7,
+        "right": 7,
+        "wrong": []
+      },
+      {
+        "page": "/trends",
+        "lang": "ml",
+        "onScreen": 25,
+        "listed": 25,
+        "tried": 56,
+        "right": 56,
+        "wrong": []
+      },
+      {
+        "page": "/studio",
+        "lang": "en",
+        "onScreen": 106,
+        "listed": 106,
+        "tried": 111,
+        "right": 111,
+        "wrong": []
+      },
+      {
+        "page": "/studio/sizes",
+        "lang": "en",
+        "onScreen": 45,
+        "listed": 45,
+        "tried": 50,
+        "right": 50,
+        "wrong": []
+      },
+      {
+        "page": "/studio/measurements",
+        "lang": "en",
+        "onScreen": 74,
+        "listed": 74,
+        "tried": 84,
+        "right": 84,
+        "wrong": []
+      },
+      {
+        "page": "/studio/settings",
+        "lang": "en",
+        "onScreen": 27,
+        "listed": 27,
+        "tried": 28,
+        "right": 28,
+        "wrong": []
+      },
+      {
+        "page": "/studio/fit-id",
+        "lang": "en",
+        "onScreen": 32,
+        "listed": 32,
+        "tried": 37,
+        "right": 37,
+        "wrong": []
+      },
+      {
+        "page": "/tailors",
+        "lang": "en",
+        "onScreen": 9,
+        "listed": 9,
+        "tried": 7,
+        "right": 7,
+        "wrong": []
+      },
+      {
+        "page": "/trends",
+        "lang": "en",
+        "onScreen": 25,
+        "listed": 25,
+        "tried": 49,
+        "right": 49,
+        "wrong": []
+      },
+      {
+        "page": "/studio",
+        "lang": "ta",
+        "onScreen": 106,
+        "listed": 106,
+        "tried": 81,
+        "right": 81,
+        "wrong": []
+      },
+      {
+        "page": "/studio/sizes",
+        "lang": "ta",
+        "onScreen": 53,
+        "listed": 53,
+        "tried": 29,
+        "right": 29,
+        "wrong": []
+      },
+      {
+        "page": "/studio/measurements",
+        "lang": "ta",
+        "onScreen": 74,
+        "listed": 74,
+        "tried": 63,
+        "right": 63,
+        "wrong": []
+      },
+      {
+        "page": "/studio/settings",
+        "lang": "ta",
+        "onScreen": 43,
+        "listed": 43,
+        "tried": 13,
+        "right": 13,
+        "wrong": []
+      },
+      {
+        "page": "/studio/fit-id",
+        "lang": "ta",
+        "onScreen": 48,
+        "listed": 48,
+        "tried": 21,
+        "right": 21,
+        "wrong": []
+      },
+      {
+        "page": "/tailors",
+        "lang": "ta",
+        "onScreen": 9,
+        "listed": 9,
+        "tried": 0,
+        "right": 0,
+        "wrong": []
+      },
+      {
+        "page": "/trends",
+        "lang": "ta",
+        "onScreen": 25,
+        "listed": 25,
+        "tried": 0,
+        "right": 0,
+        "wrong": []
+      },
+      {
+        "page": "/studio",
+        "lang": "ml",
+        "onScreen": 106,
+        "listed": 106,
+        "tried": 81,
+        "right": 81,
+        "wrong": []
+      },
+      {
+        "page": "/studio/sizes",
+        "lang": "ml",
+        "onScreen": 53,
+        "listed": 53,
+        "tried": 28,
+        "right": 28,
+        "wrong": []
+      },
+      {
+        "page": "/studio/measurements",
+        "lang": "ml",
+        "onScreen": 74,
+        "listed": 74,
+        "tried": 60,
+        "right": 60,
+        "wrong": []
+      },
+      {
+        "page": "/studio/settings",
+        "lang": "ml",
+        "onScreen": 43,
+        "listed": 43,
+        "tried": 12,
+        "right": 12,
+        "wrong": []
+      },
+      {
+        "page": "/studio/fit-id",
+        "lang": "ml",
+        "onScreen": 48,
+        "listed": 48,
+        "tried": 21,
+        "right": 21,
+        "wrong": []
+      },
+      {
+        "page": "/tailors",
+        "lang": "ml",
+        "onScreen": 9,
+        "listed": 9,
+        "tried": 0,
+        "right": 0,
+        "wrong": []
+      },
+      {
+        "page": "/trends",
+        "lang": "ml",
+        "onScreen": 25,
+        "listed": 25,
+        "tried": 0,
+        "right": 0,
+        "wrong": []
+      },
+      {
+        "page": "/studio",
+        "lang": "en",
+        "onScreen": 106,
+        "listed": 106,
+        "tried": 83,
+        "right": 83,
+        "wrong": []
+      },
+      {
+        "page": "/studio/sizes",
+        "lang": "en",
+        "onScreen": 53,
+        "listed": 53,
+        "tried": 28,
+        "right": 28,
+        "wrong": []
+      },
+      {
+        "page": "/studio/measurements",
+        "lang": "en",
+        "onScreen": 74,
+        "listed": 74,
+        "tried": 63,
+        "right": 63,
+        "wrong": []
+      },
+      {
+        "page": "/studio/settings",
+        "lang": "en",
+        "onScreen": 43,
+        "listed": 43,
+        "tried": 14,
+        "right": 14,
+        "wrong": []
+      },
+      {
+        "page": "/studio/fit-id",
+        "lang": "en",
+        "onScreen": 48,
+        "listed": 48,
+        "tried": 23,
+        "right": 23,
+        "wrong": []
+      },
+      {
+        "page": "/tailors",
+        "lang": "en",
+        "onScreen": 9,
+        "listed": 9,
+        "tried": 0,
+        "right": 0,
+        "wrong": []
+      },
+      {
+        "page": "/trends",
+        "lang": "en",
+        "onScreen": 25,
+        "listed": 25,
+        "tried": 0,
+        "right": 0,
+        "wrong": []
+      }
+    ],
+    "linesTapped": 1779,
+    "rightLine": 1779,
+    "rightPct": 100.0,
+    "onScreen": 2068,
+    "listedOnThePage": 2068
+  },
+  "seconds": 1.9
+}

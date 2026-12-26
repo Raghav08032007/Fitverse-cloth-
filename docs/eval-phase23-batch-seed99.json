@@ -1,0 +1,15 @@
+{
+  "scenario": "60 random orders through the shop (seed 99)",
+  "orders": 60,
+  "steps with FitVerse down": 22,
+  "retries run": 14,
+  "orders: precision %": 100.0,
+  "orders: recall %": 100.0,
+  "returned items, really": 18,
+  "returned items, in FitVerse": 18,
+  "returns: precision %": 100.0,
+  "returns: recall %": 100.0,
+  "fit reason right": "15 of 15",
+  "orders exactly right %": 100.0,
+  "ok": true
+}

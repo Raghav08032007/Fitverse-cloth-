@@ -1,0 +1,132 @@
+{
+  "returns_avoided_stats": {
+    "trials_per_cell": 4000,
+    "range_holds_true_difference": {
+      "30": 0.9563,
+      "60": 0.9507,
+      "120": 0.956,
+      "300": 0.9467,
+      "1000": 0.9545
+    },
+    "saving_claimed_when_none (should be <= 0.025)": {
+      "30": 0.0225,
+      "60": 0.028,
+      "120": 0.02,
+      "300": 0.0288,
+      "1000": 0.023
+    },
+    "real_saving_found": {
+      "30 each, 20% to 15%": 0.068,
+      "30 each, 20% to 10%": 0.168,
+      "60 each, 20% to 15%": 0.095,
+      "60 each, 20% to 10%": 0.311,
+      "120 each, 20% to 15%": 0.183,
+      "120 each, 20% to 10%": 0.579,
+      "300 each, 20% to 15%": 0.372,
+      "300 each, 20% to 10%": 0.932,
+      "1000 each, 20% to 15%": 0.846,
+      "1000 each, 20% to 10%": 1.0
+    },
+    "seconds": 0.7
+  },
+  "no_size_fits_direction": {
+    "cases": 3000,
+    "direction_right_when_no_size_fits": 1.0,
+    "no_fit_cases": 1958,
+    "shape_mismatch_judged_fits_with_a_note": 0.384,
+    "accuracy": 0.904,
+    "by_class": {
+      "fits": {
+        "n": 754,
+        "precision": 0.7236,
+        "recall": 1.0
+      },
+      "above": {
+        "n": 761,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "below": {
+        "n": 735,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "between": {
+        "n": 750,
+        "precision": 1.0,
+        "recall": 0.616
+      }
+    },
+    "confusion (truth -> predicted)": {
+      "fits": {
+        "fits": 754,
+        "above": 0,
+        "below": 0,
+        "between": 0
+      },
+      "above": {
+        "fits": 0,
+        "above": 761,
+        "below": 0,
+        "between": 0
+      },
+      "below": {
+        "fits": 0,
+        "above": 0,
+        "below": 735,
+        "between": 0
+      },
+      "between": {
+        "fits": 288,
+        "above": 0,
+        "below": 0,
+        "between": 462
+      }
+    }
+  },
+  "shopify_export": {
+    "orders": 600,
+    "lines_expected": 938,
+    "lines_read_exactly": 938,
+    "line_accuracy": 1.0,
+    "extra_lines": 0,
+    "cancelled_orders_left_out": 1.0,
+    "junk_rows": 25,
+    "junk_rows_reported": "10 (first 10 listed)",
+    "examples_wrong": [],
+    "seconds": 5.1,
+    "import_summary": {
+      "cancelled": 23,
+      "format": "shopify",
+      "lines": 938,
+      "matched": 938,
+      "orders": 577,
+      "sizedLines": 405
+    }
+  },
+  "orders_sent_again": {
+    "orders": 300,
+    "sends": "1 to 5 per order",
+    "items_expected": 890,
+    "items_counted": 890,
+    "sized_expected": 457,
+    "sized_counted": 457,
+    "orders_counted": 300,
+    "returns_sent": 60,
+    "returns_kept_after_resend": 60,
+    "exact": true
+  },
+  "month_edges": {
+    "checks": 20,
+    "right": 20
+  },
+  "monthly_email": {
+    "brands": 50,
+    "should_get_it": 24,
+    "got_it": 24,
+    "precision": 1.0,
+    "recall": 1.0,
+    "second_run_sent": 0,
+    "emails_with_customer_details": 0
+  }
+}

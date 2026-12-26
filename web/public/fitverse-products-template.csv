@@ -1,0 +1,7 @@
+sku,name,category,fit_style,price_inr,size,chest,waist,hip,shoulder,sleeve,length,inseam
+KUR-001,Marigold cotton kurta,kurta,regular,1499,S,98,92,100,40,58,104,
+KUR-001,Marigold cotton kurta,kurta,regular,1499,M,104,98,106,42,59.5,106,
+KUR-001,Marigold cotton kurta,kurta,regular,1499,L,110,104,112,44,61,108,
+JN-SLIM,Indigo slim jeans,jeans,slim,1899,30,,78,94,,,,78
+JN-SLIM,Indigo slim jeans,jeans,slim,1899,32,,83,98,,,,79
+JN-SLIM,Indigo slim jeans,jeans,slim,1899,34,,88,102,,,,80

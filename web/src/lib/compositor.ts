@@ -303,7 +303,7 @@ export class Compositor {
    *  - offset: the cloth's middle vs the torso's middle across the body, ÷ shoulder width (at
    *    least half the torso's length).
    */
-  alignStats(lm: Pt[], W: number, H: number): { covered: number; spill: number; offset: number; offsetOutline?: number } | null {
+  alignStats(lm: Pt[], W: number, H: number): { covered: number; spill: number; offset: number; offsetOutline?: number; holes: number } | null {
     const m = this.lastMask, al = this.alpha
     if (!m || !al || al.width !== W || al.height !== H) return null
     const a = (al.getContext('2d') as CanvasRenderingContext2D).getImageData(0, 0, W, H).data
@@ -312,15 +312,17 @@ export class Compositor {
     const q = [lm[12], lm[11], lm[23], lm[24]]
     const cx = q.reduce((t, p) => t + p.x, 0) / 4, cy = q.reduce((t, p) => t + p.y, 0) / 4
     const poly = q.map((p) => ({ x: cx + (p.x - cx) * 0.85, y: cy + (p.y - cy) * 0.85 }))
-    const inside = (x: number, y: number) => {
+    const within = (P: Pt[] | { x: number; y: number }[], x: number, y: number) => {
       let c = false
       for (let i = 0, j = 3; i < 4; j = i++) {
-        const A = poly[i], B = poly[j]
+        const A = P[i], B = P[j]
         if ((A.y > y) !== (B.y > y) && x < ((B.x - A.x) * (y - A.y)) / (B.y - A.y) + A.x) c = !c
       }
       return c
     }
-    let torso = 0, under = 0, cloth = 0, off = 0, sumX = 0, nX = 0, sumP = 0, nP = 0
+    const inside = (x: number, y: number) => within(poly, x, y)
+    // holes: the torso between the joints (whatever the segmenter says) with no cloth on it
+    let torso = 0, under = 0, cloth = 0, off = 0, sumX = 0, nX = 0, sumP = 0, nP = 0, quad = 0, bare = 0
     // with both arms outlined (photo mode): also the middle of the person's own outline across
     // the torso rows, arms left out — a second reference that doesn't assume the joints'
     // midpoint is the middle of a turned body (one arm left in skews it: -0.19 in testing)
@@ -336,8 +338,11 @@ export class Compositor {
       for (let x = 0; x < W; x += step) {
         const on = a[(y * W + x) * 4 + 3] > 128
         const pe = person(x, y)
-        if (on) { cloth++; if (!pe) off++ }
-        if (inside(x, y) && pe) { torso++; if (on) under++ }
+        // for spill and cover the body between the joints counts even where the segmenter lost it
+        // (a white shirt-front or dark coat read as background); the outline's middle uses pe alone
+        const body = pe || within(q, x, y)
+        if (on) { cloth++; if (!body) off++ }
+        if (inside(x, y)) { quad++; if (!on) bare++; if (body) { torso++; if (on) under++ } }
         const band = y > Math.min(poly[0].y, poly[1].y) && y < Math.max(poly[2].y, poly[3].y)
         if (on && band) { sumX += x; nX++ }
         if (armA && band && pe && armA[(y * W + x) * 4 + 3] < 128) { sumP += x; nP++ }
@@ -347,7 +352,7 @@ export class Compositor {
     // about 45°): side-on the span shrinks toward nothing, and 6.6 px read as 0.14 of a 47 px span
     const torsoLen = Math.hypot((lm[23].x + lm[24].x - lm[11].x - lm[12].x) / 2, (lm[23].y + lm[24].y - lm[11].y - lm[12].y) / 2)
     const span = Math.max(Math.hypot(lm[11].x - lm[12].x, lm[11].y - lm[12].y), 0.5 * torsoLen) || 1
-    const out: { covered: number; spill: number; offset: number; offsetOutline?: number } = { covered: torso ? under / torso : 0, spill: cloth ? off / cloth : 0, offset: nX ? (sumX / nX - cx) / span : 0 }
+    const out: { covered: number; spill: number; offset: number; offsetOutline?: number; holes: number } = { covered: torso ? under / torso : 0, spill: cloth ? off / cloth : 0, offset: nX ? (sumX / nX - cx) / span : 0, holes: quad ? bare / quad : 0 }
     if (armA && nX && nP) out.offsetOutline = (sumX / nX - sumP / nP) / span
     return out
   }
@@ -635,6 +640,29 @@ export class Compositor {
   private hugImg: ImageData | null = null
   private hugBase: Canvas | null = null
   private hugCanvas: Canvas | null = null
+  /** Has the segmenter lost part of the torso? Under 85% of the torso between the joints marked
+   *  as person: on a dark shirt in a moving video it dropped to about half for many frames, while
+   *  on still test photos it holds the torso. */
+  private torsoLost(m: { data: Uint8Array; w: number; h: number }, lm: Pt[], W: number, H: number): boolean {
+    const q = [lm[12], lm[11], lm[23], lm[24]].map((p) => ({ x: (p.x * m.w) / W, y: (p.y * m.h) / H }))
+    const x0 = Math.max(0, Math.floor(Math.min(...q.map((p) => p.x)))), x1 = Math.min(m.w - 1, Math.ceil(Math.max(...q.map((p) => p.x))))
+    const y0 = Math.max(0, Math.floor(Math.min(...q.map((p) => p.y)))), y1 = Math.min(m.h - 1, Math.ceil(Math.max(...q.map((p) => p.y))))
+    let n = 0, on = 0
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        let c = false
+        for (let i = 0, j = 3; i < 4; j = i++) {
+          const A = q[i], B = q[j]
+          if ((A.y > y) !== (B.y > y) && x < ((B.x - A.x) * (y - A.y)) / (B.y - A.y) + A.x) c = !c
+        }
+        if (!c) continue
+        n++
+        if (m.data[y * m.w + x] !== 0) on++
+      }
+    }
+    return n > 20 && on / n < 0.85
+  }
+
   /** Trim the cloth to the person's outline (what they're wearing included) plus a little ease,
    *  so it follows the body (no box, no wing-like sleeves, no cloth across the gap between an arm
    *  and the waist). Below the hips the cloth keeps its own hanging shape; a looser size-aware
@@ -660,6 +688,29 @@ export class Compositor {
     h.globalCompositeOperation = 'copy'
     h.drawImage(base, 0, 0)
     h.globalCompositeOperation = 'source-over'
+    // The body's core is always body: the segmenter can call a dark shirt "background" for a few
+    // frames (a moving person in a real video: the new cloth tore open and showed the old shirt).
+    // When it has lost a good part of the torso between the joints (they sit inside the body),
+    // that torso and a thin line along each upper arm are kept whatever the mask says. A mask
+    // that holds the torso is left alone, so a still photo's fit doesn't change.
+    if (this.torsoLost(m, lm, W, H)) {
+      const sx = m.w / W, sy = m.h / H
+      h.fillStyle = '#000'
+      h.beginPath()
+      ;[12, 11, 23, 24].forEach((i, k) => {
+        const x = lm[i].x * sx, y = lm[i].y * sy
+        if (k) h.lineTo(x, y); else h.moveTo(x, y)
+      })
+      h.closePath()
+      h.fill()
+      h.strokeStyle = '#000'
+      h.lineCap = 'round'
+      h.lineWidth = 0.1 * T * sx
+      for (const [s, e] of [[11, 13], [12, 14]]) {
+        if (!lm[e] || lm[e].v < 0.3) continue
+        h.beginPath(); h.moveTo(lm[s].x * sx, lm[s].y * sy); h.lineTo(lm[e].x * sx, lm[e].y * sy); h.stroke()
+      }
+    }
     // Below the hips cloth hangs: a tee drops straight from the hips and a skirt flares, so there it
     // keeps its own shape instead of hugging shorts or legs.
     const d = torso.dst

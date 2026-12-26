@@ -4,7 +4,7 @@
 
 **What it found:** most Indian stores show clothes on a model, and the Trial Room cut out the **whole model**, face, arms and legs included. That model was then drawn over the shopper: in 57 of 72 tries, a stranger's face ended up in the cloth. This is fixed in this phase (below).
 
-**Not done:** the stock-video part (live camera). There are no suitable CC0 or public-domain videos to be had; see the end of this report.
+**Live camera:** tested with six CC BY videos once that licence was approved. That test found the cloth tearing open on a moving person, now fixed (section 3).
 
 ## 1. Cut-out: 24 store-style pictures
 
@@ -87,13 +87,58 @@ Picture: `docs/store-garments-before-after.jpg` shows the same test photos with 
 - **Engine off:** the rough version leaves hand-shaped holes, sometimes a strip of jeans, and wrecks the ghost-mannequin jacket (which the engine handles well).
 - **The parser picks the garment.** A jacket worn over a shirt comes out as one top with the shirt; a dupatta worn with a kurta stays out unless it reads as part of a dress.
 
-## Stock videos (live camera): not done
+## 3. Live camera with real videos (CC BY, approved 2026-12-26)
 
-The plan was to feed licensed stock videos into the live camera, the way the camera tests feed a still photo. Commons' search was down ("too busy") all session. Its video categories gave only 320×240 gym clips, 1950s newsreels, politicians and an inmate in shackles. None is fair or suitable. Videos under other licences (CC BY, CC BY-SA, the Pexels licence) need the owner's say-so first.
+**How:** six CC BY videos from Wikimedia Commons were each fed to Chrome as its webcam, so the whole live pipeline ran on moving people: camera → body tracking in the browser → garment on the body. Each video was tried with 3 garments: the Indigo tee sample, the hoodie-on-hanger store picture and the blue-tee model photo. Each garment ran for 12 seconds, sampled about once a second.
+
+**Measures:**
+- **Holes:** share of the torso (between the shoulder and hip points) with no cloth on it.
+- **Torn samples:** samples with over 10% holes.
+- **Spill:** share of the cloth off the body.
+- **Jitter:** how far the cloth's middle moves against the shoulders between samples, in shoulder widths.
+
+`e2e/camera-video-eval.spec.ts` (`EVAL_VIDEO=<folder>`) runs it. The videos aren't kept in the project.
+
+**Found: the new cloth tore open on a moving person.** On the dancer in a dark brown shirt, the body segmenter calls the shirt "background" for many frames. The live view trims the cloth to the person's outline, so the cloth was cut away there and the old shirt showed through in big holes (36–57% of the torso; in 62–80% of samples for the two tees).
+
+**Fixed:** when the segmenter has lost part of the torso (under 85% of the area between the shoulder and hip points marked as person), that torso and a thin line along each upper arm are kept anyway (`compositor.ts`, `hugMask` / `torsoLost`). A mask that holds the torso is left alone.
+
+**The measure was fixed too.** Spill (cloth off the body) trusted the same segmenter, so cloth that correctly covered a lost torso counted as "off the body". The torso between the shoulder and hip points now always counts as body in `alignStats`. A new **holes** measure (torso with no cloth) doesn't use the segmenter at all.
+
+**Bonus: the white stripe is gone.** On the still photo of a man in a white shirt-front (`person-front-2`), the segmenter calls the shirt-front background. Before the fix, a white stripe of the old shirt showed down the middle of every garment. This is the artefact noted in the Old clothes away report, and the trim was its real cause. With the fix the chest is covered, and that photo's tee spill reads 3.5% under the corrected measure. Under the old measure it read 20.5%, just over the strict test's 20% limit.
+
+| Video (what it tests) | Tracked | Holes, fix off → on | Torn samples, off → on | Jitter (on) |
+|---|---|---|---|---|
+| Dancer, full body, dark shirt | 100% | tee 43% → **0.2%**, blue tee 36% → **0.1%**, hoodie 57% → 23% | tee 80% → **0%**, blue tee 63% → **0%** | 0.04–0.11 |
+| Jumping jacks, full body, arms up and down | 100% | tees 0.5% → 0.1–0.6%; hoodie 5% → 0.4% | hoodie 14% → 0%; tees 0% | 0.11–0.21 |
+| Cardio workout, full body, side views, on-screen text | 100% | tees 0–1% → 0%; hoodie 18% → 18% | tees 0% | 0.02–0.03 |
+| Salem interview (Indian woman, chest-up, dupatta) | 100% | 0% → 0% | 0% | 0.003–0.007 |
+| Rugby interview (man, chest-up, outdoors at dusk) | 100% | 0% → 0% | 0% | 0.002–0.005 |
+| Man walking past, far, side-on, dark hooded coat | **18–22%** | too few samples to judge | – | 0.18–0.86 |
+
+Jitter is the median move of the cloth's middle between samples, in shoulder widths.
+
+**What the numbers mean:**
+- **The hoodie's 18–23% holes are its own shape,** not tearing: the hanger photo's body is narrower than the person's torso. I checked the frames by eye.
+- **Spill with the fix on:** dancer 12–16%, workouts 8–23%, interviews 5–12%. These aren't compared with fix off, because the fix-off run used the old spill measure.
+- **Interviews hold steady** (jitter under 1% of a shoulder width). **Fast workouts move 2–21% of a shoulder width** between samples, partly because the cloth trails fast arm swings.
+- **Limit:** a small, side-on person in dark clothes is tracked only about 20% of the time, so the cloth comes and goes. The Trial Room needs the shopper facing the camera and reasonably close.
+
+**Video credits (all CC BY, Wikimedia Commons; cut to 8–15 s and scaled down for the test):**
+
+| Video | Title | Creator | Licence |
+|---|---|---|---|
+| Dancer | "Man playing Dance Dance revolution" | PkGam | CC BY 3.0 |
+| Jumping jacks | "The 6-Minute Sweat Workout. Jumping Jacks" | Chad Holder / Experience Life magazine | CC BY 3.0 |
+| Salem interview | "Earthen products Salem Interview 01" | Saravanankanna1 | CC BY 4.0 |
+| Rugby interview | "Interview with Caboolture rugby union Wilson Enoka 2021-06-12" | Patrick Gillett | CC BY 4.0 |
+| Cardio workout | "5minute Fat Burning Cardio Workout" | 심으뜸의 마이너스 라이프 | CC BY 3.0 |
+| Walking man | "Bagrati-Cathedral2026september-cross-ans-walking-man" | Vitaly Zdanevich | CC BY 4.0 |
 
 ## Checks run
 
 - **API:** full suite **812 passed**, including `tests/test_worn_garment.py` (11 new tests): engine answers, fallbacks, the person check and the off switch.
 - **Browser:** Trial Room, paste and drop, Old clothes away, realism and phase 1: **28 / 28** on desktop. Mobile: 7 / 7. New `e2e/store-garments.spec.ts`: a model photo of a dress makes the AI picture ask for a dress (desktop + mobile).
-- **Build:** type check and production build pass; lint shows only the 3 warnings that were already there.
+- **Build:** type check and production build pass. Lint: no errors; 74 warnings, the same count as before this work, none in the changed files.
+- **After the live-camera fix:** strict fit test (`phase28-fit`, 14 photos × 5 garments) passes. Camera project 6 / 6. Desktop Trial Room, realism, turning, Old clothes away, store garments, phase 1, cloth physics and size-aware try-on: 27 / 27. Mobile: 10 / 12. The 2 mobile failures (`phase26` XS chest width 3–5% off against a 2% limit; `realism` AI photo stuck at 0%) fail the same way on the previous commit, so they come from before this change and are still open.
 - **The test itself:** `e2e/store-garments-eval.spec.ts` (`EVAL_STORE=1`) and `ai-cloud/eval_store_garments.py`.

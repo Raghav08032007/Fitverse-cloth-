@@ -1,0 +1,295 @@
+{
+ "note": "Live camera with six CC BY videos (docs/store-garments-report.md section 3). fix_on = final compositor: torso between the joints and the upper arms kept in the hug mask only when the segmenter has lost it (torsoLost); spill counts the joints quad as body. fix_off = no torso keep, old spill measure (segmenter only), so spill is not comparable between the two; holes is measured the same way in both. jitter = median frame-to-frame move of the cloth centre against the shoulders, in shoulder widths.",
+ "fix_on": {
+  "cardio-workout | Indigo tee": {
+   "samples": 31,
+   "tracked": 1.0,
+   "holes": 0.0003,
+   "torn_samples": 0.0,
+   "spill": 0.089,
+   "jitter": 0.0292
+  },
+  "cardio-workout | hoodie-on-hanger": {
+   "samples": 32,
+   "tracked": 1.0,
+   "holes": 0.1778,
+   "torn_samples": 1.0,
+   "spill": 0.0843,
+   "jitter": 0.0228
+  },
+  "cardio-workout | model-blue-tee": {
+   "samples": 31,
+   "tracked": 1.0,
+   "holes": 0.0001,
+   "torn_samples": 0.0,
+   "spill": 0.0916,
+   "jitter": 0.0293
+  },
+  "ddr | Indigo tee": {
+   "samples": 29,
+   "tracked": 1.0,
+   "holes": 0.0015,
+   "torn_samples": 0.0,
+   "spill": 0.1214,
+   "jitter": 0.1073
+  },
+  "ddr | hoodie-on-hanger": {
+   "samples": 30,
+   "tracked": 1.0,
+   "holes": 0.2271,
+   "torn_samples": 1.0,
+   "spill": 0.1573,
+   "jitter": 0.0421
+  },
+  "ddr | model-blue-tee": {
+   "samples": 32,
+   "tracked": 1.0,
+   "holes": 0.0014,
+   "torn_samples": 0.0,
+   "spill": 0.1391,
+   "jitter": 0.0977
+  },
+  "jumping-jacks | Indigo tee": {
+   "samples": 29,
+   "tracked": 1.0,
+   "holes": 0.0057,
+   "torn_samples": 0.0,
+   "spill": 0.1524,
+   "jitter": 0.2054
+  },
+  "jumping-jacks | hoodie-on-hanger": {
+   "samples": 29,
+   "tracked": 1.0,
+   "holes": 0.0043,
+   "torn_samples": 0.0,
+   "spill": 0.1081,
+   "jitter": 0.1101
+  },
+  "jumping-jacks | model-blue-tee": {
+   "samples": 27,
+   "tracked": 1.0,
+   "holes": 0.0008,
+   "torn_samples": 0.0,
+   "spill": 0.2298,
+   "jitter": 0.1232
+  },
+  "rugby-interview | Indigo tee": {
+   "samples": 29,
+   "tracked": 1.0,
+   "holes": 0.0,
+   "torn_samples": 0.0,
+   "spill": 0.1026,
+   "jitter": 0.0054
+  },
+  "rugby-interview | hoodie-on-hanger": {
+   "samples": 32,
+   "tracked": 1.0,
+   "holes": 0.0,
+   "torn_samples": 0.0,
+   "spill": 0.1084,
+   "jitter": 0.0024
+  },
+  "rugby-interview | model-blue-tee": {
+   "samples": 31,
+   "tracked": 1.0,
+   "holes": 0.0,
+   "torn_samples": 0.0,
+   "spill": 0.1159,
+   "jitter": 0.0049
+  },
+  "salem-interview | Indigo tee": {
+   "samples": 30,
+   "tracked": 1.0,
+   "holes": 0.0,
+   "torn_samples": 0.0,
+   "spill": 0.0522,
+   "jitter": 0.0064
+  },
+  "salem-interview | hoodie-on-hanger": {
+   "samples": 31,
+   "tracked": 1.0,
+   "holes": 0.0,
+   "torn_samples": 0.0,
+   "spill": 0.0812,
+   "jitter": 0.0031
+  },
+  "salem-interview | model-blue-tee": {
+   "samples": 32,
+   "tracked": 1.0,
+   "holes": 0.0,
+   "torn_samples": 0.0,
+   "spill": 0.0821,
+   "jitter": 0.0066
+  },
+  "walking-man | Indigo tee": {
+   "samples": 34,
+   "tracked": 0.176,
+   "holes": 0.0021,
+   "torn_samples": 0.0,
+   "spill": 0.1132,
+   "jitter": 0.1827
+  },
+  "walking-man | hoodie-on-hanger": {
+   "samples": 32,
+   "tracked": 0.219,
+   "holes": 0.047,
+   "torn_samples": 0.143,
+   "spill": 0.1027,
+   "jitter": 0.6363
+  },
+  "walking-man | model-blue-tee": {
+   "samples": 33,
+   "tracked": 0.182,
+   "holes": 0.1678,
+   "torn_samples": 0.167,
+   "spill": 0.3317,
+   "jitter": 0.8593
+  }
+ },
+ "fix_off": {
+  "cardio-workout | Indigo tee": {
+   "samples": 16,
+   "tracked": 1.0,
+   "holes": 0.0116,
+   "torn_samples": 0.0,
+   "spill": 0.0935,
+   "jitter": 0.031
+  },
+  "cardio-workout | hoodie-on-hanger": {
+   "samples": 17,
+   "tracked": 1.0,
+   "holes": 0.1761,
+   "torn_samples": 1.0,
+   "spill": 0.0887,
+   "jitter": 0.0234
+  },
+  "cardio-workout | model-blue-tee": {
+   "samples": 15,
+   "tracked": 1.0,
+   "holes": 0.0005,
+   "torn_samples": 0.0,
+   "spill": 0.1012,
+   "jitter": 0.0418
+  },
+  "ddr | Indigo tee": {
+   "samples": 15,
+   "tracked": 1.0,
+   "holes": 0.4321,
+   "torn_samples": 0.8,
+   "spill": 0.4109,
+   "jitter": 0.1267
+  },
+  "ddr | hoodie-on-hanger": {
+   "samples": 17,
+   "tracked": 1.0,
+   "holes": 0.5689,
+   "torn_samples": 1.0,
+   "spill": 0.2728,
+   "jitter": 0.0684
+  },
+  "ddr | model-blue-tee": {
+   "samples": 16,
+   "tracked": 1.0,
+   "holes": 0.3591,
+   "torn_samples": 0.625,
+   "spill": 0.2443,
+   "jitter": 0.2228
+  },
+  "jumping-jacks | Indigo tee": {
+   "samples": 13,
+   "tracked": 1.0,
+   "holes": 0.0051,
+   "torn_samples": 0.0,
+   "spill": 0.1103,
+   "jitter": 0.1172
+  },
+  "jumping-jacks | hoodie-on-hanger": {
+   "samples": 14,
+   "tracked": 1.0,
+   "holes": 0.0514,
+   "torn_samples": 0.143,
+   "spill": 0.1098,
+   "jitter": 0.1456
+  },
+  "jumping-jacks | model-blue-tee": {
+   "samples": 14,
+   "tracked": 1.0,
+   "holes": 0.0055,
+   "torn_samples": 0.0,
+   "spill": 0.2543,
+   "jitter": 0.175
+  },
+  "rugby-interview | Indigo tee": {
+   "samples": 16,
+   "tracked": 1.0,
+   "holes": 0.0,
+   "torn_samples": 0.0,
+   "spill": 0.103,
+   "jitter": 0.0064
+  },
+  "rugby-interview | hoodie-on-hanger": {
+   "samples": 16,
+   "tracked": 1.0,
+   "holes": 0.0,
+   "torn_samples": 0.0,
+   "spill": 0.1082,
+   "jitter": 0.004
+  },
+  "rugby-interview | model-blue-tee": {
+   "samples": 16,
+   "tracked": 1.0,
+   "holes": 0.0,
+   "torn_samples": 0.0,
+   "spill": 0.115,
+   "jitter": 0.0082
+  },
+  "salem-interview | Indigo tee": {
+   "samples": 16,
+   "tracked": 1.0,
+   "holes": 0.0,
+   "torn_samples": 0.0,
+   "spill": 0.0528,
+   "jitter": 0.0087
+  },
+  "salem-interview | hoodie-on-hanger": {
+   "samples": 18,
+   "tracked": 1.0,
+   "holes": 0.0,
+   "torn_samples": 0.0,
+   "spill": 0.0808,
+   "jitter": 0.0035
+  },
+  "salem-interview | model-blue-tee": {
+   "samples": 17,
+   "tracked": 1.0,
+   "holes": 0.0,
+   "torn_samples": 0.0,
+   "spill": 0.0807,
+   "jitter": 0.0094
+  },
+  "walking-man | Indigo tee": {
+   "samples": 18,
+   "tracked": 0.167,
+   "holes": 0.2517,
+   "torn_samples": 0.333,
+   "spill": 0.4006,
+   "jitter": 1.3953
+  },
+  "walking-man | hoodie-on-hanger": {
+   "samples": 18,
+   "tracked": 0.167,
+   "holes": 0.0304,
+   "torn_samples": 0.0,
+   "spill": 0.0744,
+   "jitter": 0.263
+  },
+  "walking-man | model-blue-tee": {
+   "samples": 18,
+   "tracked": 0.167,
+   "holes": 0.04,
+   "torn_samples": 0.333,
+   "spill": 0.1039,
+   "jitter": 0.1175
+  }
+ }
+}

@@ -14,6 +14,10 @@ Run:  C:\\fitverse-ai\\start-fashn.bat     Listens on 127.0.0.1:5201.
               keep (PNG, the new garment's shape: white or opaque = cloth), category, points (JSON,
               33 pose landmarks [x, y, visibility], x and y 0..1). -> image/png patch (alpha = where
               to lay it over the photo), or 204 when none of the old clothes shows.
+  POST /garment Garment from a model photo (worn_garment.py): multipart photo (a store picture with
+              someone wearing the garment). -> image/png the photo's size, alpha = the garment only,
+              with the spots hair or hands covered filled in; header X-Garment-Kind top | dress.
+              204 when no top or dress is in view.
   GET  /health
 
 Photos live only in memory; GPU memory is released after every job.
@@ -37,6 +41,7 @@ import fashn_vton.pipeline as fp
 from fashn_vton import TryOnPipeline
 
 import old_clothes
+import worn_garment
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 WEIGHTS = os.environ.get("FASHN_WEIGHTS", os.path.join(ROOT, "fashn-weights"))
@@ -266,6 +271,76 @@ def tryon_route():
     return send_file(io.BytesIO(_jpeg(img)), mimetype="image/jpeg")
 
 
+class BusyError(Exception):
+    pass
+
+
+def _with_lama(run):
+    """Runs run(model, device) with LaMa. The GPU may be making a try-on picture (a minute or more):
+    then LaMa runs on the processor instead (~10 s rather than ~3 s), one at a time, so the picture
+    isn't held up. -> run's result tuple + ("GPU" | "CPU")."""
+    on_gpu = gpu.acquire(timeout=1)
+    if not on_gpu and not cpu_lama.acquire(timeout=20):
+        raise BusyError()
+    try:
+        if on_gpu:
+            return (*run(M["lama"], "cuda"), "GPU")
+        if "lama_cpu" not in M:
+            M["lama_cpu"] = torch.jit.load(LAMA, map_location="cpu").eval()
+        return (*run(M["lama_cpu"], "cpu"), "CPU")
+    finally:
+        if on_gpu:
+            torch.cuda.empty_cache()
+            gpu.release()
+        else:
+            cpu_lama.release()
+
+
+def garment_bytes(photo_b: bytes) -> tuple[int, object, str]:
+    """Garment from a model photo (worn_garment.py), shared by /garment here and the cloud version.
+    -> (200, PNG bytes the photo's size, "top" | "dress") | (204, b"", "") | (4xx/5xx, error dict, "")."""
+    if "lama" not in M:
+        return 503, {"error": "loading" if not state["ready"] else "no inpainting model"}, ""
+    try:
+        photo = Image.open(io.BytesIO(photo_b))
+        photo.load()
+        if max(photo.size) > 2048:
+            raise ValueError("size")
+        rgb = np.array(photo.convert("RGB"))
+    except Exception:
+        return 400, {"error": "bad input"}, ""
+    t = time.time()
+    try:
+        rgba, kind, cov, where = _with_lama(lambda model, device: worn_garment.extract(model, M["pipe"].hp_model, rgb, device))
+    except BusyError:
+        return 409, {"error": "busy"}, ""
+    except Exception as e:
+        print("[fashn] garment failed:", e, flush=True)
+        return 500, {"error": "failed"}, ""
+    print(f"[fashn] garment {rgb.shape[1]}x{rgb.shape[0]} on {where}: {kind or 'none'}, {cov:.1%} filled, {time.time() - t:.1f}s", flush=True)
+    if rgba is None:
+        return 204, b"", ""
+    buf = io.BytesIO()
+    Image.fromarray(rgba, "RGBA").save(buf, "PNG", compress_level=3)
+    return 200, buf.getvalue(), kind
+
+
+@app.post("/garment")
+def garment_route():
+    try:
+        photo = request.files["photo"].read()
+    except Exception:
+        return jsonify({"error": "bad input"}), 400
+    code, body, kind = garment_bytes(photo)
+    if code == 200:
+        r = send_file(io.BytesIO(body), mimetype="image/png")
+        r.headers["X-Garment-Kind"] = kind
+        return r
+    if code == 204:
+        return "", 204
+    return jsonify(body), code
+
+
 def clean_bytes(person_b: bytes, keep_b: bytes, category: str, raw_points: str | None) -> tuple[int, object]:
     """Old clothes away (old_clothes.py), shared by /clean here and the cloud version.
     -> (200, PNG bytes) | (204, b"") | (4xx/5xx, error dict)."""
@@ -293,30 +368,15 @@ def clean_bytes(person_b: bytes, keep_b: bytes, category: str, raw_points: str |
             pts[:, 1] *= rgb.shape[0]
     except Exception:
         return 400, {"error": "bad input"}
-    # The GPU may be making a try-on picture (a minute or more): then LaMa runs on the processor
-    # instead (~10 s rather than ~3 s), one at a time, so the picture isn't held up.
     t = time.time()
-    on_gpu = gpu.acquire(timeout=1)
-    if not on_gpu and not cpu_lama.acquire(timeout=20):
-        return 409, {"error": "busy"}
     try:
-        if on_gpu:
-            model, device = M["lama"], "cuda"
-        else:
-            if "lama_cpu" not in M:
-                M["lama_cpu"] = torch.jit.load(LAMA, map_location="cpu").eval()
-            model, device = M["lama_cpu"], "cpu"
-        patch, share, arms = old_clothes.clean(model, M["pipe"].hp_model, rgb, k, category, device, pts)
+        patch, share, arms, where = _with_lama(lambda model, device: old_clothes.clean(model, M["pipe"].hp_model, rgb, k, category, device, pts))
+    except BusyError:
+        return 409, {"error": "busy"}
     except Exception as e:
         print("[fashn] clean failed:", e, flush=True)
         return 500, {"error": "failed"}
-    finally:
-        if on_gpu:
-            torch.cuda.empty_cache()
-            gpu.release()
-        else:
-            cpu_lama.release()
-    print(f"[fashn] clean {category} {rgb.shape[1]}x{rgb.shape[0]} on {'GPU' if on_gpu else 'CPU'}: {share:.1%} cleared, "
+    print(f"[fashn] clean {category} {rgb.shape[1]}x{rgb.shape[0]} on {where}: {share:.1%} cleared, "
           f"{arms:.1%} skin, {time.time() - t:.1f}s", flush=True)
     if patch is None:
         return 204, b""

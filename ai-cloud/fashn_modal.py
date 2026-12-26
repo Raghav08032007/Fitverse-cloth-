@@ -4,7 +4,7 @@ The same try-on code as the laptop service (fashn_service.py, including the kurt
 step), in two parts:
 
   web     A small front door without a GPU, with the laptop service's HTTP API (POST /jobs,
-          GET /jobs/<id>, GET /jobs/<id>/result, POST /tryon, POST /clean, GET /health), so the FitVerse API
+          GET /jobs/<id>, GET /jobs/<id>/result, POST /tryon, POST /clean, POST /garment, GET /health), so the FitVerse API
           only changes TRYON_URL and TRYON_TOKEN. Every call except /health needs
           "Authorization: Bearer <TRYON_TOKEN>"; strangers never start a GPU.
   Engine  The GPU worker. It starts for a job, keeps the model loaded for SCALEDOWN seconds after
@@ -66,6 +66,7 @@ gpu_image = (
     .run_commands(f"mkdir -p /opt/lama && python -c \"import urllib.request; urllib.request.urlretrieve('{LAMA_URL}', '{LAMA}')\"")
     .env({"FASHN_WEIGHTS": WEIGHTS, "SCHP_ATR_ONNX": PARSER_ONNX, "FASHN_LAMA": LAMA, "PYTHONIOENCODING": "utf-8"})
     .add_local_file(os.path.join(HERE, "old_clothes.py"), "/root/old_clothes.py")
+    .add_local_file(os.path.join(HERE, "worn_garment.py"), "/root/worn_garment.py")
     .add_local_file(os.path.join(HERE, "fashn_service.py"), "/root/fashn_service.py")
 )
 
@@ -100,6 +101,10 @@ class Engine:
     @modal.method()
     def clean(self, person: bytes, keep: bytes, category: str, points: str | None) -> tuple:
         return self.fs.clean_bytes(person, keep, category, points)
+
+    @modal.method()
+    def garment(self, photo: bytes) -> tuple:
+        return self.fs.garment_bytes(photo)
 
 
 def _front():
@@ -213,6 +218,18 @@ def _front():
             return jsonify({"error": type(e).__name__}), 500
         if code == 200:
             return Response(body, mimetype="image/png")
+        if code == 204:
+            return Response(status=204)
+        return jsonify(body), code
+
+    @web.post("/garment")
+    def garment_route():
+        try:
+            code, body, kind = engine.garment.remote(request.files["photo"].read())
+        except Exception as e:
+            return jsonify({"error": type(e).__name__}), 500
+        if code == 200:
+            return Response(body, mimetype="image/png", headers={"X-Garment-Kind": kind})
         if code == 204:
             return Response(status=204)
         return jsonify(body), code

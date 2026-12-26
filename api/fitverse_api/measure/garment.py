@@ -12,6 +12,13 @@ Anchor points, as fractions of the cut-out's width/height:
   torsoWidth  garment width at mid-chest, without sleeves (what sits on the body)
   hemY        bottom of the garment
 These let the browser pin the garment to the wearer's shoulders and hips.
+
+Garment from a model photo: most store pictures show the garment on a model, and the plain
+cut-out of that is the whole person, face included. When a person is in the picture
+(skin or hair in the cut-out, or legs clearly in view), the try-on engine's /garment keeps only the top or dress and fills
+in where hair or hands covered it (ai-cloud/worn_garment.py). With the engine off, a rougher
+version runs here: MediaPipe's selfie model's "clothes" class (Apache-2.0), cut at the hips
+for a top (except cloth of the top's colour); spots covered by hands stay open.
 """
 
 from __future__ import annotations
@@ -193,7 +200,82 @@ def anchors(mask: np.ndarray) -> dict:
     }
 
 
-def process(data: bytes, quality: str = "fast") -> dict:
+def _engine_garment(img: Image.Image):
+    """The try-on engine's garment-from-model-photo, or None when it's off or can't answer."""
+    from flask import current_app, has_app_context
+    if not has_app_context() or not current_app.config.get("TRYON_URL"):
+        return None
+    import requests
+
+    from ..measurements import _tryon_headers
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=92)
+    try:
+        r = requests.post(f"{current_app.config['TRYON_URL']}/garment", files={"photo": ("garment.jpg", buf.getvalue(), "image/jpeg")},
+                          headers=_tryon_headers(), timeout=30)
+    except requests.RequestException:
+        return None
+    if r.status_code == 204:
+        return "none"
+    if r.status_code != 200 or not r.headers.get("Content-Type", "").startswith("image/png"):
+        return None
+    try:
+        out = Image.open(io.BytesIO(r.content)).convert("RGBA")
+    except Exception:
+        return None
+    if out.size != img.size:
+        return None
+    kind = r.headers.get("X-Garment-Kind", "top")
+    return out, kind if kind in ("top", "dress") else "top"
+
+
+def _rough_garment(rgb: np.ndarray, alpha: np.ndarray, pose):
+    """Without the engine: the selfie model's clothes inside the cut-out. A top stops at the hips,
+    except cloth of its own colour; when the thighs are the top's colour too, it's a dress or long kurta."""
+    import mediapipe as mp
+
+    from .. import wardrobe_tagger as wt
+    from .geometry import L_HIP, L_KNEE, L_SH, R_HIP, R_KNEE, R_SH
+    with wt._lock:
+        res = wt._segmenter().segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb)))
+    clothes = (np.squeeze(res.category_mask.numpy_view()) == 4) & (alpha > 127)
+    kind = "top"
+    if pose is not None and pose.vis(L_SH, R_SH, L_HIP, R_HIP) > 0.5:
+        sh, hip = pose.mid(L_SH, R_SH)[1], pose.mid(L_HIP, R_HIP)[1]
+        torso = max(1.0, hip - sh)
+        knee = pose.mid(L_KNEE, R_KNEE)[1] if pose.vis(L_KNEE, R_KNEE) > 0.3 else hip + torso
+        lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
+        ys = np.arange(rgb.shape[0])[:, None]
+        chest = clothes & (ys > sh + 0.2 * torso) & (ys < sh + 0.6 * torso)
+        thigh = clothes & (ys > hip + 0.2 * torso) & (ys < knee)
+        tone = np.median(lab[chest], 0) if chest.sum() > 50 else None
+        if tone is not None and thigh.sum() > 50 and np.linalg.norm(tone - np.median(lab[thigh], 0)) < 18:
+            kind = "dress"
+        elif tone is not None:
+            # below the hips, only cloth the colour of the top (a long top yes, the jeans no)
+            clothes &= (ys < hip) | ((np.linalg.norm(lab - tone, axis=2) < 22) & (ys < hip + 0.5 * torso))
+        else:
+            clothes &= ys < hip + 0.1 * torso
+    return np.where(clothes, alpha, 0).astype(np.uint8), kind
+
+
+def _worn(img: Image.Image, alpha: np.ndarray):
+    """A person in the picture? -> (worn, pose). Needs real skin or hair in the cut-out, or legs
+    clearly in view: the pose finder also "sees" people on dress forms and in printed tees (2 of 24
+    pictures in the store test), but with no skin (0.0-0.1% on every garment-only picture, 18-67% on
+    the model photos) and no legs (knees and ankles 0.0-0.26 sure); a model in opaque tights with
+    the face out of frame has no skin showing but her knees and ankles at 0.6-0.99."""
+    from .. import wardrobe_tagger as wt
+    from .geometry import L_ANK, L_KNEE, R_ANK, R_KNEE
+    rgb = np.array(img)
+    pose = wt.find_person(rgb)
+    if wt.skin_share(rgb, alpha) > wt.SKIN_LIMIT:
+        return True, pose
+    legs = pose is not None and max(pose.lm[L_KNEE, 2], pose.lm[R_KNEE, 2]) > 0.8 and max(pose.lm[L_ANK, 2], pose.lm[R_ANK, 2]) > 0.8
+    return (True, pose) if legs else (False, None)
+
+
+def process(data: bytes, quality: str = "fast", worn_ok: bool = True) -> dict:
     try:
         img = Image.open(io.BytesIO(data))
         img.load()
@@ -203,6 +285,20 @@ def process(data: bytes, quality: str = "fast") -> dict:
     if max(img.size) > MAX_SIDE:
         img.thumbnail((MAX_SIDE, MAX_SIDE))
     alpha = cutout_alpha(img, quality)
+    worn, kind, filled = False, None, None
+    from flask import current_app, has_app_context
+    if worn_ok and (not has_app_context() or current_app.config.get("GARMENT_FROM_MODEL", True)):
+        worn, pose = _worn(img, alpha)
+    if worn:
+        got = _engine_garment(img)
+        if isinstance(got, tuple):
+            out, kind = got
+            img, alpha, filled = out.convert("RGB"), np.array(out.getchannel("A")), "engine"
+        elif got is None:
+            alpha, kind = _rough_garment(np.array(img), alpha, pose)
+            filled = "rough"
+        if (alpha > 127).sum() < 0.01 * alpha.size:
+            raise MeasureError("no_garment", "We couldn't find the garment in that picture. Try a picture of the garment by itself.")
     mask = alpha > 127
     mask = cv2.morphologyEx(mask.astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)).astype(bool)
     n, labels, stats, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=8)
@@ -214,4 +310,8 @@ def process(data: bytes, quality: str = "fast") -> dict:
     buf = io.BytesIO()
     Image.fromarray(rgba, "RGBA").save(buf, format="PNG", optimize=True)
     a["box"] = [0, 0, w, h]
-    return {"image": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(), "anchors": a}
+    out = {"image": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(), "anchors": a}
+    if worn:
+        # kind: what the AI picture should be told; filled: who took the model out (engine | rough)
+        out.update(worn=True, kind=kind, filled=filled)
+    return out

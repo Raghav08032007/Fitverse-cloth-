@@ -8,6 +8,8 @@ cloud GPU it takes a few seconds. This folder holds the try-on service used in b
 | `fashn_service.py` | The try-on service: FASHN VTON v1.5 (Apache-2.0), kurta-over-trousers step. The laptop runs it directly (`C:\fitverse-ai\start-fashn.bat`). |
 | `old_clothes.py` | Old clothes away (`POST /clean`): clears the shopper's own clothes peeking out around the new garment in the Live view, fills them in with LaMa (big-lama, Apache-2.0, in `lama/big-lama.pt`), and gives arms and neck skin back. On the GPU about 3 s; while the GPU makes a try-on picture it runs on the processor (about 10 s). |
 | `eval_old_clothes.py` | Scores Old clothes away from `web/e2e/old-clothes-eval.spec.ts`'s pictures. |
+| `worn_garment.py` | Garment from a model photo (`POST /garment`): a store picture of someone wearing the garment becomes the top or dress alone (the clothes parser picks it out; LaMa fills where hair or hands covered it). The API asks for it when a garment picture shows a person; about 2 s. |
+| `eval_store_garments.py` | Scores the Store garments test from `web/e2e/store-garments-eval.spec.ts`'s pictures. |
 | `schp_parser/` | FitVerse's body-part finder for FASHN (SCHP, MIT). It replaces FASHN's own parser, whose weights are non-commercial. |
 | `fashn_modal.py` | The same service on Modal: a small front door without a GPU, and the GPU worker. |
 | `.venv/` | The `modal` client (Apache-2.0), for deploying from this laptop. |

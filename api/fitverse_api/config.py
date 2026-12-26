@@ -37,6 +37,8 @@ class Config:
     # services don't. The engine sets the step count: FASHN 20, Leffa 16 (guessed from the port if unset).
     TRYON_TOKEN = os.environ.get("TRYON_TOKEN", "")
     TRYON_ENGINE = os.environ.get("TRYON_ENGINE", "")
+    # Store pictures of a model wearing the garment: keep only the garment (measure/garment.py). 0 = off.
+    GARMENT_FROM_MODEL = os.environ.get("GARMENT_FROM_MODEL", "1") != "0"
     BODY3D_URL = os.environ.get("BODY3D_URL") or ("" if PRODUCTION else "http://127.0.0.1:5202")
     # The sharpest garment cut-out (shop product photos, Lens). BiRefNet needs 7-12 GB of RAM on a CPU,
     # so production uses u2net unless a big enough server is set up (see measure/garment.py).

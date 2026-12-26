@@ -293,6 +293,8 @@ async function cutout(photo: Blob, name: string): Promise<Item> {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     name,
     thumb: r.image,
+    // a store picture of a model in a dress: tell the AI picture it's full length
+    ...(r.kind === 'dress' ? { category: 'dress' } : {}),
     garment: { img, anchors: r.anchors, w: img.naturalWidth, h: img.naturalHeight },
   }
 }
@@ -927,6 +929,7 @@ export default function TrialRoom() {
       const r = await tryon.lens(url)
       const img = await loadImage(r.image)
       const item: Item = { id: `lens-${Date.now()}`, name: r.title || t('from', { source: r.source }), thumb: r.image,
+        ...(r.kind === 'dress' ? { category: 'dress' } : {}),
         garment: { img, anchors: r.anchors, w: img.naturalWidth, h: img.naturalHeight } }
       setItems((xs) => [item, ...xs])
       setSelected(item.id)

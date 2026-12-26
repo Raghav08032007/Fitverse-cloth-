@@ -50,6 +50,9 @@ export type Profile = {
 export type GarmentCutout = {
   image: string
   anchors: { neckX: number; shoulderY: number; torsoWidth: number; hemY: number; aspect: number; box: number[] }
+  /** Set when the picture showed someone wearing it: only the garment was kept. kind: top or dress
+   * (full length: a dress, saree or long kurta); filled: by the AI engine, or roughly without it. */
+  worn?: boolean; kind?: 'top' | 'dress' | null; filled?: 'engine' | 'rough' | null
 }
 
 /** Photo uploads: multipart with the header a cross-site form can't send. */

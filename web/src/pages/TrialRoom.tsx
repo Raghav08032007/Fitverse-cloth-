@@ -727,7 +727,11 @@ export default function TrialRoom() {
           const face = fr?.faceLandmarks?.[0] ? faceOf(fr.faceLandmarks[0], w, h) : null
           // 1. Hair colour and makeup go on the camera frame itself, so everything drawn later
           //    (cloth, hands in front, jewellery, hair over earrings) is built on the made-up you.
-          let frame: CanvasImageSource = bg
+          // The cloth's light, the body outline it hugs and the hands drawn back in front all come
+          // from the photo itself, never the Old clothes away copy: read from the copy, the cleared
+          // spots stopped counting as body, the cloth was trimmed to match, and more of the old
+          // clothes showed (it took a dress's whole chest panel in testing).
+          let frame: CanvasImageSource = source
           comp.anchor = face ? anchorOf(face) : null
           if (lookOn) {
             if (lk.hair && segmenter) {

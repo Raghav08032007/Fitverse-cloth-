@@ -1,0 +1,578 @@
+{
+ "summary": {
+  "pairs": 70,
+  "answered": {
+   "ready": 70,
+   "none": 0,
+   "asked": 0
+  },
+  "pairs_with_old_clothes_showing": 70,
+  "mean_before": 0.1319,
+  "mean_after": 0.0146,
+  "removed_share_of_old": 0.889,
+  "pairs_below_1pct_after": 49,
+  "pairs_worse": 4
+ },
+ "rows": [
+  {
+   "photo": "arm-raised-face",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.0073,
+   "after": 0.0324,
+   "skin_added": 0.0
+  },
+  {
+   "photo": "arm-raised-face",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.007,
+   "after": 0.0409,
+   "skin_added": 0.0
+  },
+  {
+   "photo": "arm-raised-face",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.0119,
+   "after": 0.0785,
+   "skin_added": 0.0
+  },
+  {
+   "photo": "arm-raised-face",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.0074,
+   "after": 0.0412,
+   "skin_added": 0.0
+  },
+  {
+   "photo": "arm-raised-face",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.0106,
+   "after": 0.0042,
+   "skin_added": 0.001
+  },
+  {
+   "photo": "arms-across-tablet",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.2366,
+   "after": 0.0233,
+   "skin_added": 0.0093
+  },
+  {
+   "photo": "arms-across-tablet",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.0863,
+   "after": 0.0276,
+   "skin_added": 0.001
+  },
+  {
+   "photo": "arms-across-tablet",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.1178,
+   "after": 0.0003,
+   "skin_added": 0.0194
+  },
+  {
+   "photo": "arms-across-tablet",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.0882,
+   "after": 0.0143,
+   "skin_added": 0.0039
+  },
+  {
+   "photo": "arms-across-tablet",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.0969,
+   "after": 0.0186,
+   "skin_added": 0.019
+  },
+  {
+   "photo": "full-body-coat-bag",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.1643,
+   "after": 0.0022,
+   "skin_added": 0.0376
+  },
+  {
+   "photo": "full-body-coat-bag",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.0636,
+   "after": 0.0049,
+   "skin_added": 0.0294
+  },
+  {
+   "photo": "full-body-coat-bag",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.0801,
+   "after": 0.0001,
+   "skin_added": 0.0458
+  },
+  {
+   "photo": "full-body-coat-bag",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.073,
+   "after": 0.0016,
+   "skin_added": 0.0378
+  },
+  {
+   "photo": "full-body-coat-bag",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.085,
+   "after": 0.0002,
+   "skin_added": 0.0488
+  },
+  {
+   "photo": "full-body-pockets",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.0707,
+   "after": 0.0061,
+   "skin_added": 0.033
+  },
+  {
+   "photo": "full-body-pockets",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.0506,
+   "after": 0.0197,
+   "skin_added": 0.0197
+  },
+  {
+   "photo": "full-body-pockets",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.0869,
+   "after": 0.002,
+   "skin_added": 0.0498
+  },
+  {
+   "photo": "full-body-pockets",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.0569,
+   "after": 0.0061,
+   "skin_added": 0.0384
+  },
+  {
+   "photo": "full-body-pockets",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.082,
+   "after": 0.0004,
+   "skin_added": 0.0616
+  },
+  {
+   "photo": "person-closeup",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.411,
+   "after": 0.0002,
+   "skin_added": 0.0377
+  },
+  {
+   "photo": "person-closeup",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.2097,
+   "after": 0.0009,
+   "skin_added": 0.029
+  },
+  {
+   "photo": "person-closeup",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.2092,
+   "after": 0.0327,
+   "skin_added": 0.0681
+  },
+  {
+   "photo": "person-closeup",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.2528,
+   "after": 0.0003,
+   "skin_added": 0.0364
+  },
+  {
+   "photo": "person-closeup",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.2347,
+   "after": 0.0283,
+   "skin_added": 0.0585
+  },
+  {
+   "photo": "person-front",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.4139,
+   "after": 0.0,
+   "skin_added": 0.028
+  },
+  {
+   "photo": "person-front",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.251,
+   "after": 0.0255,
+   "skin_added": 0.0186
+  },
+  {
+   "photo": "person-front",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.2452,
+   "after": 0.0311,
+   "skin_added": 0.0432
+  },
+  {
+   "photo": "person-front",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.2979,
+   "after": 0.0002,
+   "skin_added": 0.0263
+  },
+  {
+   "photo": "person-front",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.2683,
+   "after": 0.0,
+   "skin_added": 0.0426
+  },
+  {
+   "photo": "person-front-2",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.1684,
+   "after": 0.0136,
+   "skin_added": 0.0506
+  },
+  {
+   "photo": "person-front-2",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.3888,
+   "after": 0.2153,
+   "skin_added": 0.0432
+  },
+  {
+   "photo": "person-front-2",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.3889,
+   "after": 0.1727,
+   "skin_added": 0.0512
+  },
+  {
+   "photo": "person-front-2",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.1216,
+   "after": 0.0181,
+   "skin_added": 0.0505
+  },
+  {
+   "photo": "person-front-2",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.1199,
+   "after": 0.0236,
+   "skin_added": 0.0434
+  },
+  {
+   "photo": "pockets-to-knees",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.1872,
+   "after": 0.0003,
+   "skin_added": 0.0868
+  },
+  {
+   "photo": "pockets-to-knees",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.0928,
+   "after": 0.0006,
+   "skin_added": 0.0617
+  },
+  {
+   "photo": "pockets-to-knees",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.1235,
+   "after": 0.0011,
+   "skin_added": 0.0741
+  },
+  {
+   "photo": "pockets-to-knees",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.1058,
+   "after": 0.0002,
+   "skin_added": 0.0731
+  },
+  {
+   "photo": "pockets-to-knees",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.1318,
+   "after": 0.0043,
+   "skin_added": 0.1004
+  },
+  {
+   "photo": "pockets-waist-up",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.1516,
+   "after": 0.0049,
+   "skin_added": 0.09
+  },
+  {
+   "photo": "pockets-waist-up",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.1132,
+   "after": 0.007,
+   "skin_added": 0.0757
+  },
+  {
+   "photo": "pockets-waist-up",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.1596,
+   "after": 0.0094,
+   "skin_added": 0.1038
+  },
+  {
+   "photo": "pockets-waist-up",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.1256,
+   "after": 0.0048,
+   "skin_added": 0.0899
+  },
+  {
+   "photo": "pockets-waist-up",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.1527,
+   "after": 0.0025,
+   "skin_added": 0.1242
+  },
+  {
+   "photo": "turned-pockets-leaning",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.115,
+   "after": 0.0035,
+   "skin_added": 0.0709
+  },
+  {
+   "photo": "turned-pockets-leaning",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.0848,
+   "after": 0.0045,
+   "skin_added": 0.057
+  },
+  {
+   "photo": "turned-pockets-leaning",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.1245,
+   "after": 0.0122,
+   "skin_added": 0.084
+  },
+  {
+   "photo": "turned-pockets-leaning",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.0943,
+   "after": 0.002,
+   "skin_added": 0.0671
+  },
+  {
+   "photo": "turned-pockets-leaning",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.1172,
+   "after": 0.008,
+   "skin_added": 0.0895
+  },
+  {
+   "photo": "turned-tablet",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.4392,
+   "after": 0.0067,
+   "skin_added": 0.0173
+  },
+  {
+   "photo": "turned-tablet",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.2534,
+   "after": 0.0095,
+   "skin_added": 0.0163
+  },
+  {
+   "photo": "turned-tablet",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.234,
+   "after": 0.0001,
+   "skin_added": 0.0324
+  },
+  {
+   "photo": "turned-tablet",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.3029,
+   "after": 0.0161,
+   "skin_added": 0.0177
+  },
+  {
+   "photo": "turned-tablet",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.2607,
+   "after": 0.0224,
+   "skin_added": 0.0294
+  },
+  {
+   "photo": "shopper photo",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.0166,
+   "after": 0.0006,
+   "skin_added": 0.0005
+  },
+  {
+   "photo": "shopper photo",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.0151,
+   "after": 0.0003,
+   "skin_added": 0.0005
+  },
+  {
+   "photo": "shopper photo",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.0178,
+   "after": 0.0003,
+   "skin_added": 0.0014
+  },
+  {
+   "photo": "shopper photo",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.0153,
+   "after": 0.0,
+   "skin_added": 0.0008
+  },
+  {
+   "photo": "shopper photo",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.0097,
+   "after": 0.0009,
+   "skin_added": 0.0016
+  },
+  {
+   "photo": "walking-away",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.0318,
+   "after": 0.0004,
+   "skin_added": 0.0055
+  },
+  {
+   "photo": "walking-away",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.035,
+   "after": 0.0068,
+   "skin_added": 0.0024
+  },
+  {
+   "photo": "walking-away",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.0523,
+   "after": 0.0,
+   "skin_added": 0.0076
+  },
+  {
+   "photo": "walking-away",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.0311,
+   "after": 0.0,
+   "skin_added": 0.0045
+  },
+  {
+   "photo": "walking-away",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.0585,
+   "after": 0.0041,
+   "skin_added": 0.0086
+  },
+  {
+   "photo": "walking-side",
+   "garment": "Indigo-tee",
+   "state": "ready",
+   "before": 0.0277,
+   "after": 0.0001,
+   "skin_added": 0.0
+  },
+  {
+   "photo": "walking-side",
+   "garment": "Marigold-kurta",
+   "state": "ready",
+   "before": 0.0274,
+   "after": 0.0042,
+   "skin_added": 0.0
+  },
+  {
+   "photo": "walking-side",
+   "garment": "Polka-dress",
+   "state": "ready",
+   "before": 0.0173,
+   "after": 0.0001,
+   "skin_added": 0.0
+  },
+  {
+   "photo": "walking-side",
+   "garment": "shirt-photo",
+   "state": "ready",
+   "before": 0.032,
+   "after": 0.0001,
+   "skin_added": 0.0
+  },
+  {
+   "photo": "walking-side",
+   "garment": "sleeveless-jacket-photo",
+   "state": "ready",
+   "before": 0.0114,
+   "after": 0.0003,
+   "skin_added": 0.0
+  }
+ ]
+}

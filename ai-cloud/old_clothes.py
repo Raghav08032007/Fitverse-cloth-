@@ -27,11 +27,33 @@ def _disk(r: int) -> np.ndarray:
     return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
 
 
-def erase_mask(seg: np.ndarray, keep: np.ndarray, category: str) -> np.ndarray:
+LEGS = ((23, 25, 27), (24, 26, 28))  # MediaPipe pose: hip, knee, ankle
+
+
+def leg_mask(shape, pts: np.ndarray, torso_len: float) -> np.ndarray:
+    """Each seen leg as a tube hip → knee → ankle (bool)."""
+    h, w = shape
+    m = np.zeros((h, w), np.uint8)
+    radius = (0.13 * torso_len, 0.09 * torso_len, 0.07 * torso_len)
+    for chain in LEGS:
+        for j in range(2):
+            a, b = chain[j], chain[j + 1]
+            if pts[a, 2] < 0.3 or pts[b, 2] < 0.3:
+                break
+            A, B = pts[a, :2], pts[b, :2]
+            r = int(round((radius[j] + radius[j + 1]) / 2))
+            cv2.line(m, (int(A[0]), int(A[1])), (int(B[0]), int(B[1])), 1, thickness=max(2, 2 * r))
+            cv2.circle(m, (int(B[0]), int(B[1])), int(radius[j + 1]), 1, -1)
+    return m > 0
+
+
+def erase_mask(seg: np.ndarray, keep: np.ndarray, category: str, pts: np.ndarray | None = None) -> np.ndarray:
     """Where the old clothes show: uint8 0/255, the size of the photo.
 
     The erase reaches r px under the new cloth's edge, so no fringe of the old colour is left
-    between the two, and r px past the old clothes' own edge (the parser's edge is a little in)."""
+    between the two, and r px past the old clothes' own edge (the parser's edge is a little in).
+    Under a dress or kurta the legs below its hem are never cleared, whatever the parser calls them:
+    it read a man's dark trousers under a long coat as the coat, and his legs vanished."""
     h, w = seg.shape
     r = max(3, round(0.006 * max(h, w)))
     k = keep > 127
@@ -47,6 +69,14 @@ def erase_mask(seg: np.ndarray, keep: np.ndarray, category: str) -> np.ndarray:
     m = cv2.dilate(old.astype(np.uint8), _disk(r)) > 0
     m &= ~(cv2.erode(k.astype(np.uint8), _disk(r)) > 0)
     m &= ~np.isin(seg, [FACE, HAIR])
+    if category == "dresses" and pts is not None:
+        rows = np.nonzero(k.any(1))[0]
+        sh, hp = (pts[11, :2] + pts[12, :2]) / 2, (pts[23, :2] + pts[24, :2]) / 2
+        tl = float(np.hypot(*(hp - sh)))
+        if rows.size and tl > 0:
+            legs = leg_mask(m.shape, pts, tl)
+            legs[: rows.max()] = False
+            m &= ~legs
     m = m.astype(np.uint8)
     n, lab, stats, _ = cv2.connectedComponentsWithStats(m, connectivity=8)
     small = max(12, int(0.0002 * h * w))
@@ -189,7 +219,7 @@ def clean(model, parser, rgb: np.ndarray, keep: np.ndarray, category: str, devic
     k = min(1.0, 768 / max(h, w))  # the parser works at 512 anyway; label map scaled back up
     small = cv2.resize(rgb, (round(w * k), round(h * k)), interpolation=cv2.INTER_AREA) if k < 1 else rgb
     seg = cv2.resize(parser.predict(small), (w, h), interpolation=cv2.INTER_NEAREST) if k < 1 else parser.predict(rgb)
-    m = erase_mask(seg, keep, category)
+    m = erase_mask(seg, keep, category, pts)
     share = float((m > 0).mean())
     if share == 0:
         return None, 0.0, 0.0

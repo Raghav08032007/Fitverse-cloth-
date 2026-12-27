@@ -168,6 +168,21 @@ export type LiveSegmenter = { run(source: CanvasImageSource, w: number, h: numbe
 const SEG_SIZE = 512
 const segDims = (w: number, h: number) => { const k = Math.min(1, SEG_SIZE / Math.max(w, h, 1)); return [Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))] }
 
+/** Loads the page's own segmenter and runs it once on a tiny picture, so the first real still
+ *  (the AI picture's outline for pasting back) doesn't wait seconds for the model and its shaders. */
+let warmed: Promise<void> | null = null
+export function warmStillSegmenter(): Promise<void> {
+  if (!warmed) {
+    warmed = (async () => {
+      const c = document.createElement('canvas')
+      c.width = 64; c.height = 64
+      c.getContext('2d')!.fillRect(0, 0, 64, 64)
+      await segmentStill(c, 64, 64)
+    })().catch(() => {})
+  }
+  return warmed
+}
+
 /** One still picture's class mask (0 = background), e.g. the AI photo, so pasting it back can
  *  keep to where there is a person. Null if the segmenter can't run. */
 let stillT = 0

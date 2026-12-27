@@ -43,8 +43,9 @@ export class FacingTracker {
   reset() { this.yaw = 0; this.seen = 0 }
 
   /** pts: 2D landmarks in pixels; world: MediaPipe world landmarks (metres) if available;
-   *  outline: the person's half-widths (px) at chest and hip from segmentation, if known. */
-  update(pts: Pt[], world?: World, outline: { chest?: number; hip?: number } = {}): Facing {
+   *  outline: the person's half-widths (px) at chest and hip from segmentation, if known.
+   *  still: a photo, the same picture every frame. */
+  update(pts: Pt[], world?: World, outline: { chest?: number; hip?: number } = {}, still = false): Facing {
     const L = pts[11], R = pts[12], LH = pts[23], RH = pts[24]
     const shMid = { x: (L.x + R.x) / 2, y: (L.y + R.y) / 2 }
     const hips = LH && RH && LH.v > 0.3 && RH.v > 0.3 ? { x: (LH.x + RH.x) / 2, y: (LH.y + RH.y) / 2 } : null
@@ -54,7 +55,9 @@ export class FacingTracker {
 
     const face = Math.max(pts[0]?.v ?? 0, pts[2]?.v ?? 0, pts[5]?.v ?? 0)
     // Learn the front-facing span while the face is clearly visible and the shoulders are wide.
-    if (face > 0.8 && ratio > this.ref * 0.9) this.ref = clamp(0.9 * this.ref + 0.1 * ratio, 0.5, 0.95)
+    // A photo shows the same evidence every frame, so easing toward it only lagged: a front photo
+    // read as turned 12-15° for seconds on a slow phone (and the cloth drew ~3% narrow meanwhile).
+    if (face > 0.8 && ratio > this.ref * 0.9) this.ref = clamp(still ? ratio : 0.9 * this.ref + 0.1 * ratio, 0.5, 0.95)
     else if (face > 0.8 && ratio > this.ref) this.ref = Math.min(0.95, ratio)
     const c = clamp(ratio / this.ref, 0, 1)
     let turn = Math.acos(c) // 0..π/2: how far from square-on (front or back)

@@ -132,15 +132,21 @@ test('each size is drawn to its real measurements on the shopper', async ({ page
   await page.getByTestId('stage').screenshot({ path: test.info().outputPath('fit-map-xl.png') })
   await page.getByTestId('fit-map').click()
 
-  // changing size eases in rather than jumping
-  await page.locator('[data-size="M"]').click()
-  await settled(page, 'M')
-  await page.locator('[data-size="L"]').click()
-  const seen: number[] = []
-  for (let i = 0; i < 25; i++) { const d = await drawn(page); if (d) seen.push(d.drawn.shape.chest!); await page.waitForTimeout(15) }
+  // changing size eases in rather than jumping. Up to 3 tries: the 300 ms ease has no in-between
+  // frame if the page happens to pause then (the AI picture being pasted back holds it ~1 s);
+  // without easing every try fails.
   const m = 104 / 96, l = 112 / 96
-  expect(seen.some((v) => v > m + 0.005 && v < l - 0.005), JSON.stringify(seen)).toBe(true)
-  await settled(page, 'L')
+  const tries: number[][] = []
+  for (let k = 0; k < 3 && !tries.some((seen) => seen.some((v) => v > m + 0.005 && v < l - 0.005)); k++) {
+    await page.locator('[data-size="M"]').click()
+    await settled(page, 'M')
+    await page.locator('[data-size="L"]').click()
+    const seen: number[] = []
+    for (let i = 0; i < 25; i++) { const d = await drawn(page); if (d) seen.push(d.drawn.shape.chest!); await page.waitForTimeout(15) }
+    tries.push(seen)
+    await settled(page, 'L')
+  }
+  expect(tries.some((seen) => seen.some((v) => v > m + 0.005 && v < l - 0.005)), JSON.stringify(tries)).toBe(true)
 
   // compare two sizes side by side
   await page.locator('[data-size="M"]').click()

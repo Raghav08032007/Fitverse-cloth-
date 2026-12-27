@@ -19,7 +19,7 @@ import { anchorOf, HairColourer, hasMakeup, MakeupRenderer, NO_MAKEUP, type Hair
 import { LookPanel } from '../components/LookPanel'
 import { AccessoryPanel } from '../components/AccessoryPanel'
 import type { FaceLandmarker, HandLandmarker } from '@mediapipe/tasks-vision'
-import { loadLiveSegmenter, loadPose, segmentStill, Smoother, tryOnPoseModel, type LiveSegmenter } from '../lib/pose'
+import { loadLiveSegmenter, loadPose, segmentStill, warmStillSegmenter, Smoother, tryOnPoseModel, type LiveSegmenter } from '../lib/pose'
 import { useCamera } from '../lib/useCamera'
 import { useFeatures } from '../lib/features'
 import { useCommon, useT, words } from '../lib/i18n'
@@ -612,6 +612,9 @@ export default function TrialRoom() {
     let armsDone = false
     const cleaned = new Map<string, HTMLCanvasElement | null>() // per garment and size, for this photo
     let cleanAsked = '', cleanKey = '', cleanSince = 0
+    // one at a time: each can take ~30 s on the engine's processor while the GPU makes an AI picture,
+    // so flicking through sizes queued several and the engine turned them away as busy
+    let cleanBusy = false
     const cleanState = (v: 'asked' | 'ready' | 'none', key: string) => { const g = window as unknown as { __fvClean?: string; __fvCleanFor?: string }; g.__fvClean = v; g.__fvCleanFor = key } // for tests
     const askClean = (img: HTMLImageElement, key: string, category: string, lm: { x: number; y: number; visibility?: number }[], tries = 0) => {
       const shape = comp.clothShape()
@@ -624,6 +627,7 @@ export default function TrialRoom() {
       kc.getContext('2d')!.drawImage(shape, 0, 0, W, H)
       const blob = (c: HTMLCanvasElement, type: string) => new Promise<Blob | null>((res) => c.toBlob(res, type, 0.9))
       cleanState('asked', key)
+      cleanBusy = true
       Promise.all([blob(pc, 'image/jpeg'), blob(kc, 'image/png')]).then(([photo, keep]) => {
         if (!photo || !keep || !alive) throw new Error('no blob')
         return api.clean(photo, keep, category, lm.map((p) => [p.x, p.y, p.visibility ?? 1]))
@@ -649,7 +653,7 @@ export default function TrialRoom() {
         // the engine busy for a moment: one more try a little later
         if (alive && cleanAsked === key && tries < 1 && e instanceof ApiError && e.code === 'clean_busy') setTimeout(() => { if (alive && cleanAsked === key) askClean(img, key, category, lm, tries + 1) }, 4000)
         else cleanState('none', key)
-      })
+      }).finally(() => { cleanBusy = false })
     }
     let lastTurnShown = 0
     let morph: { from: SizeShape; to: SizeShape; start: number; item: string } | null = null
@@ -709,7 +713,7 @@ export default function TrialRoom() {
             setTimeout(() => { if (alive) askArms(img, pts) }, 1500)
           }
           if (keyNow !== cleanKey) { cleanKey = keyNow; cleanSince = now }
-          if (photoMode && lm && keyNow && armsDone && cleanAsked !== keyNow && !cleaned.has(keyNow) && now - cleanSince > 1200 && item) {
+          if (photoMode && lm && keyNow && armsDone && !cleanBusy && cleanAsked !== keyNow && !cleaned.has(keyNow) && now - cleanSince > 1200 && item) {
             cleanAsked = keyNow
             askClean(photoMode, keyNow, item.category ?? aiCatNow.current, lm)
           }
@@ -752,7 +756,7 @@ export default function TrialRoom() {
             const pts = pts0!
             const outline = { ...comp.bodyFit(pts, w, h), thigh: thighs.update(pts) }
             // Which way the person faces, so the cloth wraps around them as they turn.
-            const fc = turnTracker.update(pts, res.worldLandmarks?.[0], outline)
+            const fc = turnTracker.update(pts, res.worldLandmarks?.[0], outline, !!photoMode)
             if (now - lastTurnShown > 250) { lastTurnShown = now; setTurnDeg(Math.round((fc.yaw * 180) / Math.PI)) }
             if (item && s) {
               const turn = { yaw: fc.yaw, chest: fc.chest, hip: fc.hip, spanRatio: fc.spanRatio }
@@ -867,6 +871,15 @@ export default function TrialRoom() {
       setAi({ forId, busy: false, error: e instanceof ApiError ? e.message : wordsRef.current.c('error') })
     }
   }
+
+  // The AI picture is pasted back with the segmenter's outline of it: have that model ready
+  // while the engine works, instead of loading it (seconds on a phone) after the picture arrives.
+  useEffect(() => {
+    if (photoMode && tracking === 'on' && me && features.realisticTryOn) {
+      const t = setTimeout(() => { void warmStillSegmenter() }, 300)
+      return () => clearTimeout(t)
+    }
+  }, [photoMode, tracking, me, features.realisticTryOn])
 
   // Auto AI picture: a photo gets one by itself; the live camera after ~2 s standing still, if
   // ticked. Once per photo and garment; one at a time (the next waits for the GPU to be free).
